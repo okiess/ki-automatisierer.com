@@ -86,7 +86,6 @@ a:focus-visible, .btn-primary:focus-visible, .btn-secondary:focus-visible, .btn-
 .btn-primary:hover { background: var(--accent-dark); color: #FFF; transform: translateY(-1px); }
 .btn-secondary { display: inline-block; background: transparent; color: var(--accent); border: 1px solid var(--accent); padding: 15px 28px; border-radius: 999px; font-weight: 600; font-size: 16px; transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease; }
 .btn-secondary:hover { background: var(--accent); color: #FFF; transform: translateY(-1px); }
-.hero-note { font-size: 14px; color: var(--faint); }
 
 /* Hero-Diagramm */
 .diagram { position: relative; min-height: 340px; }
