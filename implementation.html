@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KI-Agenten implementieren – Anbindung an Systeme &amp; Datenquellen</title>
+<meta name="description" content="Anbindung eines KI-Agenten an Ihre bestehenden Systeme und Datenquellen. Mit Hermes Agent, Orca, T3 Node und MCP – ohne lange Projektvorläufe.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://ki-automatisierer.com/implementation.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ki-automatisierer.com/implementation.html">
+<meta property="og:title" content="KI-Agenten implementieren – Anbindung an Systeme &amp; Datenquellen">
+<meta property="og:description" content="Anbindung eines KI-Agenten an Ihre bestehenden Systeme und Datenquellen. Mit Hermes Agent, Orca, T3 Node und MCP.">
+<meta property="og:image" content="https://ki-automatisierer.com/og-image.png">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="ki-automatisierer.com">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="KI-Agenten implementieren – Anbindung an Systeme &amp; Datenquellen">
+<meta name="twitter:description" content="Anbindung eines KI-Agenten an Ihre bestehenden Systeme und Datenquellen. Mit Hermes Agent, Orca, T3 Node und MCP.">
+<meta name="twitter:image" content="https://ki-automatisierer.com/og-image.png">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="wrap nav">
+  <a class="brand" href="index.html" aria-label="KI-Agenten – Startseite">
+    <span class="brand-mark">K</span>
+    <span class="brand-name">KI-Agenten</span>
+  </a>
+  <nav class="nav-links" aria-label="Hauptnavigation">
+    <a href="index.html">Start</a>
+    <a href="skill-entwicklung.html">Skills</a>
+    <a href="implementation.html">Implementation</a>
+    <a href="agenten-betrieb.html">Betrieb</a>
+    <a href="einsatzfelder.html">Einsatzfelder</a>
+    <a class="btn-nav" href="mailto:mail@ki-automatisierer.com">Kontakt</a>
+  </nav>
+</header>
+
+<section class="wrap page-intro">
+  <p class="kicker">Implementation</p>
+  <h1>Der Agent wird Teil <em>Ihrer</em> Systeme</h1>
+  <p class="lead">Ein Agent entfaltet seinen Nutzen erst, wenn er auf die Systeme und Daten zugreifen kann, in denen Ihre Arbeit stattfindet. Die Implementation verbindet ihn sauber und kontrolliert mit dieser Umgebung.</p>
+</section>
+
+<section class="wrap section">
+  <div class="section-head">
+    <h2 class="h2">Anbindung an Systeme &amp; Datenquellen</h2>
+  </div>
+  <div class="two-col">
+    <div class="prose">
+      <p>Welche Systeme ein Agent ansprechen kann, hängt von Ihrer bestehenden Infrastruktur ab. Typische Anbindungen sind Schnittstellen (APIs), Dateiablagen, Datenbanken, E-Mail-Postfächer und interne Anwendungen.</p>
+      <p>Dabei geht es nicht darum, Ihre Systeme umzubauen. Der Agent nutzt die vorhandenen Zugänge, sofern sie sauber und mit klar geregelten Rechten verfügbar sind. Wo keine Schnittstelle existiert, wird geprüft, ob sich eine kleine, klar begrenzte Brücke lohnt.</p>
+    </div>
+    <div class="prose">
+      <ul>
+        <li><strong>APIs &amp; Webdienste</strong> – strukturierte Zugriffe auf Ihre Anwendungen</li>
+        <li><strong>Datenbanken</strong> – gezieltes Lesen und Auswerten vorhandener Daten</li>
+        <li><strong>Dateiablagen</strong> – Dokumente, Tabellen und Ablagen durchsuchen und auswerten</li>
+        <li><strong>E-Mail &amp; Kommunikation</strong> – Postfächer lesen und bearbeiten</li>
+        <li><strong>Interne Werkzeuge</strong> – bestehende Anwendungen gezielt ansteuern</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="dark-section">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">Der eingesetzte Stack</p>
+      <h2 class="h2">Womit Ihre Agenten gebaut und angebunden werden</h2>
+      <p class="copy">Ein fester, erprobter Satz an Bausteinen hält die Implementation schlank und wartbar. Jeder Baustein hat eine klare Aufgabe.</p>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <div class="card-icon" aria-hidden="true">◈</div>
+        <h3>Hermes Agent</h3>
+        <p>Die Laufzeitumgebung, in der der Agent Aufgaben annimmt, plant und ausführt.</p>
+        <span class="card-stack">Agenten-Laufzeit</span>
+      </div>
+      <div class="card">
+        <div class="card-icon" aria-hidden="true">⌘</div>
+        <h3>Orca</h3>
+        <p>Die Umgebung, in der Agenten entwickelt, orchestriert und überwacht werden.</p>
+        <span class="card-stack">Entwicklung &amp; Orchestrierung</span>
+      </div>
+      <div class="card">
+        <div class="card-icon" aria-hidden="true">▣</div>
+        <h3>T3 Node</h3>
+        <p>TypeScript und Node.js als Grundlage für eigene Dienste und Schnittstellen-Anbindungen.</p>
+        <span class="card-stack">Runtime &amp; Anbindung</span>
+      </div>
+      <div class="card">
+        <div class="card-icon" aria-hidden="true">✦</div>
+        <h3>MCP</h3>
+        <p>Model Context Protocol – ein offener Standard, um Agenten einheitlich mit Tools und Datenquellen zu verbinden.</p>
+        <span class="card-stack">Standard-Schnittstelle</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap section">
+  <div class="section-head">
+    <h2 class="h2">Sicherheit &amp; Zugriff</h2>
+  </div>
+  <div class="prose">
+    <p>Jede Anbindung vergrößert den Wirkungsbereich des Agenten – und damit die Verantwortung. Deshalb gilt bei der Implementation ein einfacher Grundsatz: <strong>so viel Zugriff wie nötig, so wenig wie möglich.</strong></p>
+    <ul>
+      <li>Zugangsdaten werden getrennt und verschlüsselt verwaltet, nicht im Code abgelegt</li>
+      <li>Der Agent erhält eigene, eng begrenzte Zugänge statt der Rechte eines Mitarbeiters</li>
+      <li>Schreibende Aktionen werden gegenüber lesenden Aktionen klar getrennt</li>
+      <li>Test- und Produktivumgebung sind strikt voneinander getrennt</li>
+    </ul>
+    <p>Wie diese Grenzen im laufenden Betrieb überwacht werden, beschreibt die Seite zum <a href="agenten-betrieb.html">Agenten-Betrieb</a>.</p>
+  </div>
+</section>
+
+<section class="wrap section">
+  <div class="section-head">
+    <h2 class="h2">Das Vorgehen</h2>
+  </div>
+  <div class="steps">
+    <div class="step">
+      <span class="step-num">1 · Bestandsaufnahme</span>
+      <h3>Systeme verstehen</h3>
+      <p>Welche Systeme und Datenquellen gibt es, welche Zugänge sind vorhanden, wo liegen Grenzen?</p>
+    </div>
+    <div class="step">
+      <span class="step-num">2 · Anbindung</span>
+      <h3>Zugänge herstellen</h3>
+      <p>Die nötigen Schnittstellen werden angebunden, Rechte sauber gesetzt, Verbindungen geprüft.</p>
+    </div>
+    <div class="step">
+      <span class="step-num">3 · Test &amp; Rollout</span>
+      <h3>Schrittweise aktivieren</h3>
+      <p>Erst in der Testumgebung, dann schrittweise im Echtbetrieb – mit Rückholmöglichkeit.</p>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="wrap">
+    <div class="cta">
+      <h2>Welche Systeme soll Ihr Agent nutzen?</h2>
+      <p>Nennen Sie mir Ihre Anwendungen und Datenquellen. Ich prüfe, wie sie sich sauber und sicher anbinden lassen.</p>
+      <a class="btn-invert" href="mailto:mail@ki-automatisierer.com">E-Mail schreiben</a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html">
+          <span class="brand-mark">K</span>
+          <span class="brand-name">KI-Agenten</span>
+        </a>
+        <p class="footer-about">KI-Agenten für Unternehmen: Entwicklung, Implementation und Betrieb. Bundesweit und remote.</p>
+      </div>
+      <div>
+        <strong>Leistungen</strong>
+        <div class="footer-list">
+          <a href="skill-entwicklung.html">Skill-Entwicklung</a>
+          <a href="implementation.html">Implementation</a>
+          <a href="agenten-betrieb.html">Agenten-Betrieb</a>
+          <a href="einsatzfelder.html">Einsatzfelder</a>
+        </div>
+      </div>
+      <div>
+        <strong>Rechtliches</strong>
+        <div class="footer-list">
+          <a href="impressum.html">Impressum</a>
+          <a href="datenschutz.html">Datenschutz</a>
+          <a href="https://oliver-kiessler.de/de/index.html" rel="me">oliver-kiessler.de</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-legal">© 2026 Oliver Kießler · <a href="mailto:mail@ki-automatisierer.com">mail@ki-automatisierer.com</a></div>
+  </div>
+</footer>
+
+</body>
+</html>
