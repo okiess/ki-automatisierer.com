@@ -30,7 +30,12 @@
     <span class="brand-mark">K</span>
     <span class="brand-name">KI-Agenten</span>
   </a>
-  <nav class="nav-links" aria-label="Hauptnavigation">
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Menü öffnen">
+    <span class="nav-toggle-bar"></span>
+    <span class="nav-toggle-bar"></span>
+    <span class="nav-toggle-bar"></span>
+  </button>
+  <nav class="nav-links" id="nav-menu" aria-label="Hauptnavigation">
     <a href="index.html">Start</a>
     <a href="skill-entwicklung.html">Skills</a>
     <a href="implementation.html">Implementation</a>
@@ -117,7 +122,7 @@
 <section class="why-section">
   <div class="wrap">
     <h2 class="h2">Ihr Fall ist anders?</h2>
-    <div class="section-head" style="margin: 0 auto;">
+    <div class="section-head">
       <p class="copy" style="margin: 0;">Diese drei Felder sind nur ein Ausgangspunkt. Ob sich Ihre konkrete Aufgabe für einen Agenten eignet, klären wir im Gespräch – ehrlich und ohne Versprechungen, die ein Agent nicht halten kann.</p>
     </div>
   </div>
@@ -165,5 +170,17 @@
   </div>
 </footer>
 
+<script>
+(function () {
+  var toggle = document.querySelector('.nav-toggle');
+  var nav = document.querySelector('.nav');
+  if (!toggle || !nav) { return; }
+  toggle.addEventListener('click', function () {
+    var open = nav.classList.toggle('nav-open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    toggle.setAttribute('aria-label', open ? 'Menü schließen' : 'Menü öffnen');
+  });
+})();
+</script>
 </body>
 </html>

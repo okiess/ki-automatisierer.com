@@ -45,7 +45,12 @@
     <span class="brand-mark">K</span>
     <span class="brand-name">KI-Agenten</span>
   </a>
-  <nav class="nav-links" aria-label="Hauptnavigation">
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Menü öffnen">
+    <span class="nav-toggle-bar"></span>
+    <span class="nav-toggle-bar"></span>
+    <span class="nav-toggle-bar"></span>
+  </button>
+  <nav class="nav-links" id="nav-menu" aria-label="Hauptnavigation">
     <a href="skill-entwicklung.html">Skills</a>
     <a href="implementation.html">Implementation</a>
     <a href="agenten-betrieb.html">Betrieb</a>
@@ -85,17 +90,17 @@
   </div>
   <div class="cards">
     <div class="card">
-      <div class="card-icon" aria-hidden="true">◈</div>
+      <div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></div>
       <h3>Recherchiert und bündelt</h3>
       <p>Trägt Informationen aus E-Mails, Dokumenten, Datenbanken und Systemen zusammen und bereitet sie verständlich auf.</p>
     </div>
     <div class="card">
-      <div class="card-icon" aria-hidden="true">▣</div>
+      <div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></div>
       <h3>Bearbeitet eigenständig</h3>
       <p>Führt mehrstufige Aufgaben vom Auslöser bis zum fertigen Ergebnis durch, ohne dass jemand jeden Schritt anstößt.</p>
     </div>
     <div class="card">
-      <div class="card-icon" aria-hidden="true">◎</div>
+      <div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg></div>
       <h3>Dokumentiert jeden Schritt</h3>
       <p>Was der Agent getan und entschieden hat, bleibt nachvollziehbar, prüfbar und jederzeit rekonstruierbar.</p>
     </div>
@@ -108,17 +113,17 @@
     <h2 class="h2">Vom ersten Skill bis zum sicheren Betrieb</h2>
     <div class="why-grid">
       <a class="why-card" href="skill-entwicklung.html">
-        <div class="why-icon" aria-hidden="true">✦</div>
+        <div class="why-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg></div>
         <h3>Skill-Entwicklung</h3>
         <p>Welche Aufgaben der Agent übernimmt, welche Tools er nutzt und welchen Regeln er folgt.</p>
       </a>
       <a class="why-card" href="implementation.html">
-        <div class="why-icon" aria-hidden="true">⌘</div>
+        <div class="why-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></div>
         <h3>Implementation</h3>
         <p>Anbindung an Ihre Systeme und Datenquellen, damit der Agent Teil Ihrer Infrastruktur wird.</p>
       </a>
       <a class="why-card" href="agenten-betrieb.html">
-        <div class="why-icon" aria-hidden="true">◈</div>
+        <div class="why-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>
         <h3>Betrieb</h3>
         <p>Guardrails, Monitoring, Kosten und Rechte – damit der Agent kontrolliert und zuverlässig läuft.</p>
       </a>
@@ -192,5 +197,17 @@
   </div>
 </footer>
 
+<script>
+(function () {
+  var toggle = document.querySelector('.nav-toggle');
+  var nav = document.querySelector('.nav');
+  if (!toggle || !nav) { return; }
+  toggle.addEventListener('click', function () {
+    var open = nav.classList.toggle('nav-open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    toggle.setAttribute('aria-label', open ? 'Menü schließen' : 'Menü öffnen');
+  });
+})();
+</script>
 </body>
 </html>
