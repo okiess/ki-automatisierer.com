@@ -173,11 +173,9 @@ a.why-card:hover { color: inherit; box-shadow: 0 12px 32px rgba(38, 33, 29, 0.08
 .cta p { font-size: 17px; line-height: 1.6; margin: 0 auto 28px; max-width: 480px; opacity: 0.92; position: relative; }
 .btn-invert { display: inline-block; background: #FFF; color: var(--ink); padding: 16px 32px; border-radius: 999px; font-weight: 600; font-size: 16px; position: relative; transition: background 0.15s ease, color 0.15s ease; }
 .btn-invert:hover { background: var(--ink); color: #FFF; }
-.cta-actions { display: flex; gap: 14px; justify-content: center; align-items: center; flex-wrap: wrap; position: relative; }
+.cta-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; position: relative; }
 .btn-invert-outline { display: inline-block; background: transparent; color: #FFF; border: 1.5px solid rgba(255, 255, 255, 0.85); padding: 15px 32px; border-radius: 999px; font-weight: 600; font-size: 16px; position: relative; transition: background 0.15s ease, color 0.15s ease; }
 .btn-invert-outline:hover { background: #FFF; color: var(--ink); }
-.cta-mail { display: inline-block; color: rgba(255, 255, 255, 0.92); font-size: 15px; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; position: relative; }
-.cta-mail:hover { color: #FFF; }
 
 /* ── Footer ── */
 .footer { background: var(--dark); color: var(--dark-muted); padding: 56px 0 32px; }
