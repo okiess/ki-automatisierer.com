@@ -3,155 +3,213 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Oliver Kießler — KI-Automatisierung mit n8n</title>
-<meta name="description" content="Automatisieren Sie Ihre Geschäftsprozesse intelligent mit n8n. Maßgeschneiderte Workflow-Lösungen von Oliver Kießler.">
-<meta name="author" content="Oliver Kießler">
+<title>KI-Agenten für Unternehmen entwickeln, implementieren und betreiben</title>
+<meta name="description" content="KI-Agenten, die in Ihrem Betrieb echte Aufgaben übernehmen. Entwicklung, Implementation und Betrieb aus einer Hand.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://ki-automatisierer.com/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ki-automatisierer.com/">
-<meta property="og:title" content="Oliver Kießler — KI-Automatisierung mit n8n">
-<meta property="og:description" content="Automatisieren Sie Ihre Geschäftsprozesse intelligent mit n8n. Maßgeschneiderte Workflow-Lösungen.">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Oliver Kießler — KI-Automatisierung mit n8n">
-<meta name="twitter:description" content="Automatisieren Sie Ihre Geschäftsprozesse intelligent mit n8n. Maßgeschneiderte Workflow-Lösungen.">
+<meta property="og:title" content="KI-Agenten für Unternehmen entwickeln, implementieren und betreiben">
+<meta property="og:description" content="KI-Agenten, die in Ihrem Betrieb echte Aufgaben übernehmen. Entwicklung, Implementation und Betrieb aus einer Hand.">
+<meta property="og:image" content="https://ki-automatisierer.com/og-image.png">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="ki-automatisierer.com">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="KI-Agenten für Unternehmen entwickeln, implementieren und betreiben">
+<meta name="twitter:description" content="KI-Agenten, die in Ihrem Betrieb echte Aufgaben übernehmen. Entwicklung, Implementation und Betrieb aus einer Hand.">
+<meta name="twitter:image" content="https://ki-automatisierer.com/og-image.png">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
-  "name": "Oliver Kießler — KI-Automatisierung",
-  "description": "Automatisieren Sie Ihre Geschäftsprozesse intelligent mit n8n. Maßgeschneiderte Workflow-Lösungen.",
+  "name": "KI-Agenten von Oliver Kießler",
+  "description": "Ich entwickle, implementiere und betreibe KI-Agenten für Unternehmen.",
   "url": "https://ki-automatisierer.com",
-  "email": "mail@oliver-kiessler.de",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "Sterrenhofweg 31",
-    "postalCode": "50858",
-    "addressLocality": "Köln",
-    "addressCountry": "DE"
-  }
+  "email": "mail@ki-automatisierer.com",
+  "areaServed": "Deutschland",
+  "sameAs": [
+    "https://oliver-kiessler.de/de/index.html",
+    "https://oliver-kiessler.de/en/index.html"
+  ]
 }
 </script>
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<style>
-@font-face {
-  font-family: 'Bricolage Grotesque';
-  font-style: normal;
-  font-weight: 200 800;
-  font-stretch: 100%;
-  font-display: swap;
-  src: url("fonts/bricolage-grotesque-latin.woff2") format('woff2');
-}
-@font-face {
-  font-family: 'Instrument Sans';
-  font-style: normal;
-  font-weight: 400 700;
-  font-display: swap;
-  src: url("fonts/instrument-sans-latin.woff2") format('woff2');
-}
-* { box-sizing: border-box; }
-html, body { margin: 0; padding: 0; }
-body {
-  font-family: 'Instrument Sans', sans-serif;
-  color: #26211D;
-  background: #FAF6F1;
-  min-height: 100vh;
-  display: grid;
-  place-items: center;
-  padding: 24px;
-}
-a { color: #D64A26; text-decoration: none; }
-a:hover { color: #A83A1E; }
-.card {
-  background: #FFFDFA;
-  border: 1px solid #E7DCD2;
-  border-radius: 24px;
-  box-shadow: 0 20px 60px rgba(38, 33, 29, 0.08);
-  max-width: 560px;
-  width: 100%;
-  padding: 56px 48px 32px;
-  text-align: center;
-}
-.brand-mark {
-  width: 44px;
-  height: 44px;
-  border-radius: 13px;
-  background: #D64A26;
-  display: grid;
-  place-items: center;
-  color: #FFF;
-  font-family: 'Bricolage Grotesque', sans-serif;
-  font-weight: 800;
-  font-size: 19px;
-  margin: 0 auto 24px;
-}
-h1 {
-  font-family: 'Bricolage Grotesque', sans-serif;
-  font-weight: 800;
-  font-size: 40px;
-  letter-spacing: -0.025em;
-  margin: 0 0 10px;
-}
-.subtitle {
-  font-family: 'Bricolage Grotesque', sans-serif;
-  font-weight: 700;
-  font-size: 20px;
-  color: #D64A26;
-  margin: 0 0 26px;
-}
-.card p.copy {
-  font-size: 16.5px;
-  line-height: 1.7;
-  color: #5C5148;
-  margin: 0 0 18px;
-  text-wrap: pretty;
-}
-.btn {
-  display: inline-block;
-  background: #D64A26;
-  color: #FFF;
-  padding: 15px 30px;
-  border-radius: 999px;
-  font-weight: 600;
-  font-size: 16px;
-  box-shadow: 0 8px 24px rgba(214, 74, 38, 0.28);
-  margin: 14px 0 34px;
-  transition: transform 0.15s ease, background 0.15s ease;
-}
-.btn:hover { background: #A83A1E; color: #FFF; transform: translateY(-1px); }
-.card-footer {
-  border-top: 1px solid #EBE1D7;
-  padding-top: 22px;
-  display: flex;
-  justify-content: center;
-  gap: 24px;
-  font-size: 14px;
-}
-.card-footer a { color: #8A7D71; }
-.card-footer a:hover { color: #26211D; }
-@media (max-width: 480px) {
-  .card { padding: 44px 28px 28px; }
-  h1 { font-size: 32px; }
-}
-</style>
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-<main class="card">
-  <div class="brand-mark">K</div>
-  <h1>Oliver Kießler</h1>
-  <p class="subtitle">KI-Automatisierung mit n8n</p>
-  <p class="copy">Automatisieren Sie Ihre Geschäftsprozesse intelligent mit n8n. Sparen Sie Zeit, reduzieren Sie Fehler und steigern Sie Ihre Effizienz durch maßgeschneiderte Workflow-Lösungen.</p>
-  <p class="copy">Ich transformiere manuelle Prozesse in intelligente, selbstlaufende Workflows, die rund um die Uhr für Sie arbeiten.</p>
-  <a class="btn" href="https://ki-automatisierer-koeln.de" rel="me">Mehr erfahren</a>
-  <div class="card-footer">
-    <a href="impressum.html">Impressum</a>
-    <a href="datenschutz.html">Datenschutz</a>
-    <a href="https://oliver-kiessler.de/de/index.html" rel="me">oliver-kiessler.de</a>
-  </div>
-</main>
+<header class="wrap nav">
+  <a class="brand" href="index.html" aria-label="KI-Agenten, Startseite">
+    <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="7" width="14" height="12" rx="3"></rect><path d="M12 7V4M9 12h.01M15 12h.01M9 16h6"></path></svg></span>
+    <span class="brand-name">KI-Agenten</span>
+  </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Menü öffnen">
+    <span class="nav-toggle-bar"></span>
+    <span class="nav-toggle-bar"></span>
+    <span class="nav-toggle-bar"></span>
+  </button>
+  <nav class="nav-links" id="nav-menu" aria-label="Hauptnavigation">
+    <a href="skill-entwicklung.html">Skills</a>
+    <a href="implementation.html">Implementation</a>
+    <a href="agenten-betrieb.html">Betrieb</a>
+    <a href="einsatzfelder.html">Einsatzfelder</a>
+    <a class="btn-nav" href="https://tidycal.com/oliver-kiessler/30-minute-meeting" target="_blank" rel="noopener">Termin buchen</a>
+  </nav>
+</header>
 
+<section class="wrap hero">
+  <div>
+    <span class="badge"><span class="badge-dot"></span>KI-Agenten für Unternehmen</span>
+    <h1>KI-Agenten, die Ihre <em>Arbeit</em> erledigen.</h1>
+    <p>Ein KI-Agent recherchiert, wertet aus, bearbeitet und dokumentiert. Er übernimmt wiederkehrende Aufgaben in Ihrem Unternehmen, kontrolliert, nachvollziehbar und rund um die Uhr.</p>
+    <div class="hero-cta">
+      <a class="btn-primary" href="https://tidycal.com/oliver-kiessler/30-minute-meeting" target="_blank" rel="noopener">Termin buchen</a>
+      <a class="btn-secondary" href="#leistungen">Leistungen ansehen</a>
+    </div>
+  </div>
+  <div class="diagram" aria-hidden="true">
+    <svg viewBox="0 0 420 340" fill="none" preserveAspectRatio="none">
+      <path d="M78 70 Q 150 110 196 168" stroke="#D64A26" stroke-width="2" stroke-dasharray="6 6"/>
+      <path d="M78 266 Q 150 226 196 168" stroke="#D64A26" stroke-width="2" stroke-dasharray="6 6"/>
+      <path d="M250 168 Q 300 168 342 168" stroke="#26211D" stroke-width="2" stroke-dasharray="6 6"/>
+    </svg>
+    <div class="node node-a">Aufgabe</div>
+    <div class="node node-b">Tools &amp; Daten</div>
+    <div class="node-hub">Agent</div>
+    <div class="node-out">Ergebnis</div>
+  </div>
+</section>
+
+<section class="wrap section">
+  <div class="section-head">
+    <p class="kicker">Was ein Agent leistet</p>
+    <h2 class="h2">Im Betrieb übernimmt er die Arbeit, die sonst Zeit kostet.</h2>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></div>
+      <h3>Recherchiert und bündelt</h3>
+      <p>Trägt Informationen aus E-Mails, Dokumenten, Datenbanken und Systemen zusammen und bereitet sie verständlich auf.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></div>
+      <h3>Bearbeitet eigenständig</h3>
+      <p>Führt mehrstufige Aufgaben vom Auslöser bis zum fertigen Ergebnis durch, ohne dass jemand jeden Schritt anstößt.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg></div>
+      <h3>Dokumentiert jeden Schritt</h3>
+      <p>Was der Agent getan und entschieden hat, bleibt nachvollziehbar, prüfbar und jederzeit rekonstruierbar.</p>
+    </div>
+  </div>
+</section>
+
+<section class="why-section" id="leistungen">
+  <div class="wrap">
+    <p class="kicker">Drei Leistungsblöcke</p>
+    <h2 class="h2">Vom ersten Skill bis zum sicheren Betrieb</h2>
+    <div class="why-grid">
+      <a class="why-card" href="skill-entwicklung.html">
+        <div class="why-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg></div>
+        <h3>Skill-Entwicklung</h3>
+        <p>Welche Aufgaben der Agent übernimmt, welche Tools er nutzt und welchen Regeln er folgt.</p>
+      </a>
+      <a class="why-card" href="implementation.html">
+        <div class="why-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></div>
+        <h3>Implementation</h3>
+        <p>Anbindung an Ihre Systeme und Datenquellen, damit der Agent Teil Ihrer Infrastruktur wird.</p>
+      </a>
+      <a class="why-card" href="agenten-betrieb.html">
+        <div class="why-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>
+        <h3>Betrieb</h3>
+        <p>Guardrails, Monitoring, Kosten und Rechte sorgen dafür, dass der Agent kontrolliert und zuverlässig läuft.</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="wrap section">
+  <div class="section-head">
+    <p class="kicker">Kurzer Ablauf</p>
+    <h2 class="h2">Drei Schritte bis zum laufenden Agenten</h2>
+  </div>
+  <div class="steps">
+    <div class="step">
+      <span class="step-num">1 · Gespräch</span>
+      <h3>Sie schildern Ihre Abläufe</h3>
+      <p>Sie beschreiben, was wiederkehrend Zeit kostet. Ich stelle Fragen und denke mit.</p>
+    </div>
+    <div class="step">
+      <span class="step-num">2 · Konzept</span>
+      <h3>Sie erhalten eine Einschätzung</h3>
+      <p>Sie erhalten eine Aufwandsschätzung und ein Umsetzungskonzept, das transparent und unverbindlich bleibt.</p>
+    </div>
+    <div class="step">
+      <span class="step-num">3 · Umsetzung</span>
+      <h3>Ich baue, Sie testen</h3>
+      <p>Der Agent entsteht in Ihrem Kontext. Sie testen ihn im echten Betrieb, bevor er übernimmt.</p>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="wrap">
+    <div class="cta">
+      <h2>Bereit für einen KI-Agenten?</h2>
+      <p>Beschreiben Sie mir Ihre Aufgabe. Sie erhalten eine ehrliche Einschätzung, ob und wie ein Agent sie übernehmen kann.</p>
+      <div class="cta-actions">
+        <a class="btn-invert" href="https://tidycal.com/oliver-kiessler/30-minute-meeting" target="_blank" rel="noopener">Termin buchen</a>
+        <a class="btn-invert-outline" href="mailto:mail@ki-automatisierer.com">E-Mail schreiben</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html">
+          <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="7" width="14" height="12" rx="3"></rect><path d="M12 7V4M9 12h.01M15 12h.01M9 16h6"></path></svg></span>
+          <span class="brand-name">KI-Agenten</span>
+        </a>
+        <p class="footer-about">Ich entwickle, implementiere und betreibe KI-Agenten für Unternehmen.</p>
+      </div>
+      <div>
+        <strong>Leistungen</strong>
+        <div class="footer-list">
+          <a href="skill-entwicklung.html">Skill-Entwicklung</a>
+          <a href="implementation.html">Implementation</a>
+          <a href="agenten-betrieb.html">Agenten-Betrieb</a>
+          <a href="einsatzfelder.html">Einsatzfelder</a>
+        </div>
+      </div>
+      <div>
+        <strong>Rechtliches</strong>
+        <div class="footer-list">
+          <a href="impressum.html">Impressum</a>
+          <a href="datenschutz.html">Datenschutz</a>
+          <a href="https://oliver-kiessler.de/de/index.html" rel="me">oliver-kiessler.de</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-legal">© 2026 Oliver Kießler · <a href="mailto:mail@ki-automatisierer.com">mail@ki-automatisierer.com</a></div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var toggle = document.querySelector('.nav-toggle');
+  var nav = document.querySelector('.nav');
+  if (!toggle || !nav) { return; }
+  toggle.addEventListener('click', function () {
+    var open = nav.classList.toggle('nav-open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    toggle.setAttribute('aria-label', open ? 'Menü schließen' : 'Menü öffnen');
+  });
+})();
+</script>
 </body>
 </html>

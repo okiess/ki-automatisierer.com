@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skills für KI-Agenten entwickeln und pflegen</title>
+<meta name="description" content="Wie die Fähigkeiten eines KI-Agenten definiert, begrenzt, getestet und weiterentwickelt werden. Aufgaben, Tools, Kontext und Qualitätsprüfung.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://ki-automatisierer.com/skill-entwicklung.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ki-automatisierer.com/skill-entwicklung.html">
+<meta property="og:title" content="Skills für KI-Agenten entwickeln und pflegen">
+<meta property="og:description" content="Wie die Fähigkeiten eines KI-Agenten definiert, begrenzt, getestet und weiterentwickelt werden.">
+<meta property="og:image" content="https://ki-automatisierer.com/og-image.png">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="ki-automatisierer.com">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Skills für KI-Agenten entwickeln und pflegen">
+<meta name="twitter:description" content="Wie die Fähigkeiten eines KI-Agenten definiert, begrenzt, getestet und weiterentwickelt werden.">
+<meta name="twitter:image" content="https://ki-automatisierer.com/og-image.png">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="wrap nav">
+  <a class="brand" href="index.html" aria-label="KI-Agenten, Startseite">
+    <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="7" width="14" height="12" rx="3"></rect><path d="M12 7V4M9 12h.01M15 12h.01M9 16h6"></path></svg></span>
+    <span class="brand-name">KI-Agenten</span>
+  </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Menü öffnen">
+    <span class="nav-toggle-bar"></span>
+    <span class="nav-toggle-bar"></span>
+    <span class="nav-toggle-bar"></span>
+  </button>
+  <nav class="nav-links" id="nav-menu" aria-label="Hauptnavigation">
+    <a href="index.html">Start</a>
+    <a href="skill-entwicklung.html">Skills</a>
+    <a href="implementation.html">Implementation</a>
+    <a href="agenten-betrieb.html">Betrieb</a>
+    <a href="einsatzfelder.html">Einsatzfelder</a>
+    <a class="btn-nav" href="https://tidycal.com/oliver-kiessler/30-minute-meeting" target="_blank" rel="noopener">Termin buchen</a>
+  </nav>
+</header>
+
+<section class="wrap page-intro">
+  <p class="kicker">Skill-Entwicklung</p>
+  <h1>Skills, was Ihr Agent <em>kann</em> und was nicht</h1>
+  <p class="lead">Ein Skill ist eine abgegrenzte Fähigkeit, also eine Aufgabe, die der Agent zuverlässig und wiederholbar erledigt. Bevor er in den Betrieb geht, wird jede Fähigkeit einzeln definiert, begrenzt, getestet und freigegeben.</p>
+</section>
+
+<section class="wrap section">
+  <div class="section-head">
+    <h2 class="h2">Aufgaben</h2>
+  </div>
+  <div class="two-col">
+    <div class="prose">
+      <p>Am Anfang steht eine präzise Beschreibung, was der Agent tun soll. Aus einer vagen Vorstellung, „beantworte Anfragen“ oder „werte Dokumente aus“, wird eine prüfbare Aufgabenstellung.</p>
+      <p>Dazu gehört immer auch, was der Agent <strong>nicht</strong> tun darf. Jeder Skill erhält klare Grenzen, die festlegen, bis zu welchem Punkt er selbstständig handelt und ab wann ein Mensch entscheiden muss.</p>
+    </div>
+    <div class="prose">
+      <ul>
+        <li>Das Ziel der Aufgabe legt fest, welches Ergebnis erwartet wird</li>
+        <li>Der Ablauf beschreibt, welche Schritte zum Ergebnis führen</li>
+        <li>Die Grenzen bestimmen, was außerhalb des Skills liegt</li>
+        <li>Die erwartete Qualität definiert, woran Erfolg gemessen wird</li>
+        <li>Die Eskalation regelt, wann ein Mensch übernimmt</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="wrap section">
+  <div class="section-head">
+    <h2 class="h2">Tools</h2>
+  </div>
+  <div class="two-col">
+    <div class="prose">
+      <p>Ein Agent arbeitet mit Werkzeugen, er ruft Schnittstellen auf, liest Dateien, durchsucht Datenquellen oder trägt etwas in ein System ein. Welche Tools er erhält, bestimmt, was er tatsächlich erreichen kann.</p>
+      <p>Die Auswahl ist bewusst <strong>klein</strong>. Der Agent bekommt genau die Werkzeuge, die seine Aufgabe erfordert, nicht mehr. Jedes zusätzliche Tool vergrößert die Angriffsfläche und die Zahl möglicher Fehler.</p>
+    </div>
+    <div class="prose">
+      <ul>
+        <li>Welche Systeme und Schnittstellen der Agent nutzen darf</li>
+        <li>Welche Aktionen je Tool erlaubt sind, etwa Lesen, Anlegen und Ändern</li>
+        <li>Welche Parameter er setzen darf und welche fest vorgegeben sind</li>
+        <li>Wie Fehler eines Tools behandelt werden</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="wrap section">
+  <div class="section-head">
+    <h2 class="h2">Kontext</h2>
+  </div>
+  <div class="prose">
+    <p>Ein Agent handelt nur so gut wie das, was er weiß. Der Kontext ist alles, was ihm für seine Aufgabe mitgegeben wird, also Anleitungen, Beispiele, Fachbegriffe, Abläufe und die Regeln Ihres Hauses.</p>
+    <p>Dieser Kontext wird gezielt aufbereitet. Statt dem Agenten wahllos Dokumente vorzulegen, wird ausgewählt und strukturiert, was er für den jeweiligen Skill braucht. Das macht Antworten treffsicher und reduziert das Risiko, dass er sich auf Irrelevantes stützt.</p>
+  </div>
+  <div class="cards" style="margin-top: 28px;">
+    <div class="card">
+      <h3>Anleitungen</h3>
+      <p>Klar formulierte Vorgaben, wie die Aufgabe Schritt für Schritt ausgeführt wird.</p>
+    </div>
+    <div class="card">
+      <h3>Beispiele</h3>
+      <p>Gute und schlechte Beispiele, an denen sich der Agent orientieren kann.</p>
+    </div>
+    <div class="card">
+      <h3>Fachwissen</h3>
+      <p>Begriffe, Produkte und Regeln aus Ihrem Umfeld, damit er Ihre Sprache spricht.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap section">
+  <div class="section-head">
+    <h2 class="h2">Qualitätsprüfung</h2>
+  </div>
+  <div class="prose">
+    <p>Kein Skill geht ungetestet in den Betrieb. Die Prüfung folgt festen Fällen, also typischen Aufgaben, aber auch Grenzfällen, in denen der Agent sich korrekt zurückhalten oder einen Menschen hinzuziehen muss.</p>
+    <ul>
+      <li><strong>Beispielfälle</strong> sind die Standardfälle, die der Agent sicher beherrschen muss</li>
+      <li><strong>Grenzfälle</strong> sind unvollständige, widersprüchliche oder ungewöhnliche Eingaben</li>
+      <li><strong>Fehlerfälle</strong> zeigen, was passiert, wenn ein Tool nicht erreichbar ist oder eine Antwort fehlt</li>
+      <li><strong>Regression</strong> bedeutet, dass nach jeder Änderung geprüft wird, dass Bekanntes weiterhin funktioniert</li>
+    </ul>
+    <div class="callout">
+      <p><strong>Freigabe erst nach Prüfung.</strong> Ein Skill wird erst dann als einsatzbereit markiert, wenn er die vereinbarten Fälle zuverlässig besteht. Bis dahin bleibt er in der Testumgebung.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap section">
+  <div class="section-head">
+    <h2 class="h2">Weiterentwicklung</h2>
+  </div>
+  <div class="prose">
+    <p>Skills sind nicht statisch. Aus dem Betrieb kommen Rückmeldungen. Wo hat der Agent gut funktioniert, wo hat er nachgefragt oder danebengelegen? Daraus entstehen neue Beispiele, schärfere Regeln oder zusätzliche Werkzeuge.</p>
+    <p>Jede Änderung wird nachvollziehbar festgehalten und erneut geprüft. So wächst der Agent kontrolliert mit Ihren Anforderungen, statt sich unkontrolliert zu verändern.</p>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="wrap">
+    <div class="cta">
+      <h2>Welche Aufgabe soll Ihr Agent übernehmen?</h2>
+      <p>Schildern Sie mir den Ablauf. Gemeinsam prüfen wir, wie er sich als Skill sauber abgrenzen und testen lässt.</p>
+      <div class="cta-actions">
+        <a class="btn-invert" href="https://tidycal.com/oliver-kiessler/30-minute-meeting" target="_blank" rel="noopener">Termin buchen</a>
+        <a class="btn-invert-outline" href="mailto:mail@ki-automatisierer.com">E-Mail schreiben</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html">
+          <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="7" width="14" height="12" rx="3"></rect><path d="M12 7V4M9 12h.01M15 12h.01M9 16h6"></path></svg></span>
+          <span class="brand-name">KI-Agenten</span>
+        </a>
+        <p class="footer-about">Ich entwickle, implementiere und betreibe KI-Agenten für Unternehmen.</p>
+      </div>
+      <div>
+        <strong>Leistungen</strong>
+        <div class="footer-list">
+          <a href="skill-entwicklung.html">Skill-Entwicklung</a>
+          <a href="implementation.html">Implementation</a>
+          <a href="agenten-betrieb.html">Agenten-Betrieb</a>
+          <a href="einsatzfelder.html">Einsatzfelder</a>
+        </div>
+      </div>
+      <div>
+        <strong>Rechtliches</strong>
+        <div class="footer-list">
+          <a href="impressum.html">Impressum</a>
+          <a href="datenschutz.html">Datenschutz</a>
+          <a href="https://oliver-kiessler.de/de/index.html" rel="me">oliver-kiessler.de</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-legal">© 2026 Oliver Kießler · <a href="mailto:mail@ki-automatisierer.com">mail@ki-automatisierer.com</a></div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var toggle = document.querySelector('.nav-toggle');
+  var nav = document.querySelector('.nav');
+  if (!toggle || !nav) { return; }
+  toggle.addEventListener('click', function () {
+    var open = nav.classList.toggle('nav-open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    toggle.setAttribute('aria-label', open ? 'Menü schließen' : 'Menü öffnen');
+  });
+})();
+</script>
+</body>
+</html>
