@@ -10,31 +10,37 @@
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
+<script src="js/site.js" defer></script>
 </head>
-<body>
+<body class="page-legal">
+<a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
 
-<header class="wrap nav">
+<header class="site-header">
+<div class="wrap nav">
   <a class="brand" href="index.html" aria-label="KI-Agenten, Startseite">
-    <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="7" width="14" height="12" rx="3"></rect><path d="M12 7V4M9 12h.01M15 12h.01M9 16h6"></path></svg></span>
+    <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 8h16v12H4zM12 8V4M9 13h.01M15 13h.01M9 17h6"></path></svg></span>
     <span class="brand-name">KI-Agenten</span>
   </a>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Menü öffnen">
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Menü öffnen">
     <span class="nav-toggle-bar"></span>
     <span class="nav-toggle-bar"></span>
     <span class="nav-toggle-bar"></span>
   </button>
   <nav class="nav-links" id="nav-menu" aria-label="Hauptnavigation">
-    <a href="index.html">Start</a>
-    <a href="skill-entwicklung.html">Skills</a>
-    <a href="implementation.html">Implementation</a>
-    <a href="agenten-betrieb.html">Betrieb</a>
-    <a href="einsatzfelder.html">Einsatzfelder</a>
-    <a class="btn-nav" href="https://tidycal.com/oliver-kiessler/30-minute-meeting" target="_blank" rel="noopener">Termin buchen</a>
+    <a class="tab" href="index.html">Start</a>
+    <a class="tab tab-skill" href="skill-entwicklung.html">Skills</a>
+    <a class="tab tab-implementation" href="implementation.html">Implementation</a>
+    <a class="tab tab-betrieb" href="agenten-betrieb.html">Betrieb</a>
+    <a class="tab tab-einsatzfelder" href="einsatzfelder.html">Einsatzfelder</a>
+    <a class="btn btn-nav" href="https://tidycal.com/oliver-kiessler/30-minute-meeting" target="_blank" rel="noopener">Termin buchen</a>
   </nav>
+</div>
 </header>
 
-<main class="legal-main">
+<main class="legal-main" id="inhalt">
   <h1>Datenschutzerklärung</h1>
   <div class="legal-body">
     <div>
@@ -93,7 +99,7 @@
     <div class="footer-grid">
       <div>
         <a class="brand" href="index.html">
-          <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="7" width="14" height="12" rx="3"></rect><path d="M12 7V4M9 12h.01M15 12h.01M9 16h6"></path></svg></span>
+          <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 8h16v12H4zM12 8V4M9 13h.01M15 13h.01M9 17h6"></path></svg></span>
           <span class="brand-name">KI-Agenten</span>
         </a>
         <p class="footer-about">Ich entwickle, implementiere und betreibe KI-Agenten für Unternehmen.</p>
@@ -120,17 +126,5 @@
   </div>
 </footer>
 
-<script>
-(function () {
-  var toggle = document.querySelector('.nav-toggle');
-  var nav = document.querySelector('.nav');
-  if (!toggle || !nav) { return; }
-  toggle.addEventListener('click', function () {
-    var open = nav.classList.toggle('nav-open');
-    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-    toggle.setAttribute('aria-label', open ? 'Menü schließen' : 'Menü öffnen');
-  });
-})();
-</script>
 </body>
 </html>

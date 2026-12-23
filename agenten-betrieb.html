@@ -21,77 +21,93 @@
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#9BE8C0">
+<link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
+<script src="js/scene-math.js" defer></script>
+<script src="js/scene.js" defer></script>
+<script src="js/site.js" defer></script>
 </head>
-<body>
+<body class="page-betrieb">
+<a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
 
-<header class="wrap nav">
+<header class="site-header">
+<div class="wrap nav">
   <a class="brand" href="index.html" aria-label="KI-Agenten, Startseite">
-    <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="7" width="14" height="12" rx="3"></rect><path d="M12 7V4M9 12h.01M15 12h.01M9 16h6"></path></svg></span>
+    <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 8h16v12H4zM12 8V4M9 13h.01M15 13h.01M9 17h6"></path></svg></span>
     <span class="brand-name">KI-Agenten</span>
   </a>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Menü öffnen">
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Menü öffnen">
     <span class="nav-toggle-bar"></span>
     <span class="nav-toggle-bar"></span>
     <span class="nav-toggle-bar"></span>
   </button>
   <nav class="nav-links" id="nav-menu" aria-label="Hauptnavigation">
-    <a href="index.html">Start</a>
-    <a href="skill-entwicklung.html">Skills</a>
-    <a href="implementation.html">Implementation</a>
-    <a href="agenten-betrieb.html">Betrieb</a>
-    <a href="einsatzfelder.html">Einsatzfelder</a>
-    <a class="btn-nav" href="https://tidycal.com/oliver-kiessler/30-minute-meeting" target="_blank" rel="noopener">Termin buchen</a>
+    <a class="tab" href="index.html">Start</a>
+    <a class="tab tab-skill" href="skill-entwicklung.html">Skills</a>
+    <a class="tab tab-implementation" href="implementation.html">Implementation</a>
+    <a class="tab tab-betrieb" href="agenten-betrieb.html" aria-current="page">Betrieb</a>
+    <a class="tab tab-einsatzfelder" href="einsatzfelder.html">Einsatzfelder</a>
+    <a class="btn btn-nav" href="https://tidycal.com/oliver-kiessler/30-minute-meeting" target="_blank" rel="noopener">Termin buchen</a>
   </nav>
+</div>
 </header>
 
-<section class="wrap page-intro">
+<main id="inhalt">
+<section class="hero page-intro">
+  <canvas class="scene" data-scene="wall" aria-hidden="true"></canvas>
+  <div class="wrap hero-copy">
   <p class="kicker">Agenten-Betrieb</p>
-  <h1>Der Betrieb, damit der Agent <em>kontrolliert</em> läuft</h1>
+  <h1><span class="line">Der Betrieb, damit</span> <span class="line">der Agent</span> <span class="line"><em>kontrolliert</em></span> <span class="line">läuft</span></h1>
   <p class="lead">Ein Agent, der selbstständig handelt, braucht einen Rahmen, der dieses Handeln sicher macht. Guardrails, Überwachung, Kostenkontrolle, Rechte und klare Verantwortlichkeiten entscheiden darüber, ob ein Agent zuverlässig arbeitet oder zum Risiko wird.</p>
+  </div>
 </section>
 
-<section class="wrap section">
+<section class="wrap section section--split">
   <div class="section-head">
     <h2 class="h2">Guardrails</h2>
     <p class="copy">Guardrails sind die Leitplanken, innerhalb derer sich der Agent bewegt. Sie werden vor dem Start festgelegt und technisch durchgesetzt, nicht nur als Absicht, sondern als Regel, die das System erzwingt.</p>
   </div>
-  <div class="cards">
-    <div class="card">
-      <h3>Verhaltensgrenzen</h3>
-      <p>Was der Agent tun darf und was nie. Klare Verbote stehen über jeder einzelnen Fähigkeit.</p>
-    </div>
-    <div class="card">
-      <h3>Freigabegrenzen</h3>
-      <p>Bis zu welchem Wert oder welcher Tragweite der Agent selbstständig handelt, ab wann ein Mensch freigeben muss.</p>
-    </div>
-    <div class="card">
-      <h3>Daten-Grenzen</h3>
-      <p>Welche Daten der Agent sehen darf und welche nicht, und wohin Daten fließen dürfen.</p>
-    </div>
-    <div class="card">
-      <h3>Zeit- und Mengengrenzen</h3>
-      <p>Obergrenzen für Laufzeit, Anzahl der Aktionen und Umfang, damit ein Fehler nicht endlos weiterläuft.</p>
+  <div class="section-body">
+    <div class="cards">
+      <div class="card">
+        <h3>Verhaltensgrenzen</h3>
+        <p>Was der Agent tun darf und was nie. Klare Verbote stehen über jeder einzelnen Fähigkeit.</p>
+      </div>
+      <div class="card">
+        <h3>Freigabegrenzen</h3>
+        <p>Bis zu welchem Wert oder welcher Tragweite der Agent selbstständig handelt, ab wann ein Mensch freigeben muss.</p>
+      </div>
+      <div class="card">
+        <h3>Daten-Grenzen</h3>
+        <p>Welche Daten der Agent sehen darf und welche nicht, und wohin Daten fließen dürfen.</p>
+      </div>
+      <div class="card">
+        <h3>Zeit- und Mengengrenzen</h3>
+        <p>Obergrenzen für Laufzeit, Anzahl der Aktionen und Umfang, damit ein Fehler nicht endlos weiterläuft.</p>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="wrap section">
+<section class="wrap section section--split">
   <div class="section-head">
     <h2 class="h2">Monitoring &amp; Protokollierung</h2>
     <p class="copy">Was ein Agent tut, darf nicht im Verborgenen geschehen. Jeder Schritt wird festgehalten, damit er später nachvollzogen und geprüft werden kann.</p>
   </div>
-  <div class="two-col">
-    <div class="prose">
-      <ul>
-        <li>Das <strong>Schrittprotokoll</strong> hält fest, welche Aufgabe, welche Überlegung, welche Aktion und welches Ergebnis vorliegen</li>
-        <li>Der <strong>Systemzustand</strong> behält Auslastung, Laufzeiten, Fehler und Ausfälle im Blick</li>
-        <li>Die <strong>Benachrichtigungen</strong> sorgen dafür, dass Sie bei Auffälligkeiten zeitnah informiert werden</li>
-      </ul>
-    </div>
-    <div class="prose">
-      <p>Das Protokoll dient mehreren Zwecken zugleich. Es ermöglicht die Kontrolle im Nachhinein, hilft bei der Fehlersuche und liefert die Grundlage, um Skills zu verbessern.</p>
-      <p>Wichtig ist dabei die <strong>Auswertbarkeit</strong>. Ein Protokoll, das niemand liest, schützt nicht. Deshalb werden die entscheidenden Kennzahlen aufbereitet und regelmäßig angesehen.</p>
+  <div class="section-body">
+    <div class="two-col">
+      <div class="prose">
+        <ul>
+          <li>Das <strong>Schrittprotokoll</strong> hält fest, welche Aufgabe, welche Überlegung, welche Aktion und welches Ergebnis vorliegen</li>
+          <li>Der <strong>Systemzustand</strong> behält Auslastung, Laufzeiten, Fehler und Ausfälle im Blick</li>
+          <li>Die <strong>Benachrichtigungen</strong> sorgen dafür, dass Sie bei Auffälligkeiten zeitnah informiert werden</li>
+        </ul>
+      </div>
+      <div class="prose">
+        <p>Das Protokoll dient mehreren Zwecken zugleich. Es ermöglicht die Kontrolle im Nachhinein, hilft bei der Fehlersuche und liefert die Grundlage, um Skills zu verbessern.</p>
+        <p>Wichtig ist dabei die <strong>Auswertbarkeit</strong>. Ein Protokoll, das niemand liest, schützt nicht. Deshalb werden die entscheidenden Kennzahlen aufbereitet und regelmäßig angesehen.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -120,75 +136,84 @@
   </div>
 </section>
 
-<section class="wrap section">
+<section class="wrap section section--split">
   <div class="section-head">
     <h2 class="h2">Rechte &amp; Zugriff</h2>
   </div>
-  <div class="two-col">
-    <div class="prose">
-      <p>Im Betrieb gilt derselbe Grundsatz wie bei der Implementation. Der Agent bekommt nur die Rechte, die er für seine Aufgabe braucht. Das Prinzip der <strong>minimalen Berechtigung</strong> wird laufend überprüft und angepasst.</p>
-      <p>Zugangsdaten werden regelmäßig geprüft und rotiert. Nicht mehr benötigte Zugänge werden entzogen. So bleibt die Angriffsfläche so klein wie möglich.</p>
-    </div>
-    <div class="prose">
-      <ul>
-        <li>Getrennte Zugänge je Aufgabe statt eines allmächtigen Kontos</li>
-        <li>Schreibrechte nur dort, wo sie wirklich gebraucht werden</li>
-        <li>Regelmäßige Prüfung und Rotation der Zugangsdaten</li>
-        <li>Sofortiger Entzug bei Wegfall einer Aufgabe</li>
-      </ul>
+  <div class="section-body">
+    <div class="two-col">
+      <div class="prose">
+        <p>Im Betrieb gilt derselbe Grundsatz wie bei der Implementation. Der Agent bekommt nur die Rechte, die er für seine Aufgabe braucht. Das Prinzip der <strong>minimalen Berechtigung</strong> wird laufend überprüft und angepasst.</p>
+        <p>Zugangsdaten werden regelmäßig geprüft und rotiert. Nicht mehr benötigte Zugänge werden entzogen. So bleibt die Angriffsfläche so klein wie möglich.</p>
+      </div>
+      <div class="prose">
+        <ul>
+          <li>Getrennte Zugänge je Aufgabe statt eines allmächtigen Kontos</li>
+          <li>Schreibrechte nur dort, wo sie wirklich gebraucht werden</li>
+          <li>Regelmäßige Prüfung und Rotation der Zugangsdaten</li>
+          <li>Sofortiger Entzug bei Wegfall einer Aufgabe</li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="wrap section">
+<section class="wrap section section--split">
   <div class="section-head">
     <h2 class="h2">Fehlerfälle &amp; Eskalation</h2>
     <p class="copy">Fehler sind kein Ausnahmefall, sondern Teil des Betriebs. Entscheidend ist, was passiert, wenn sie auftreten, und wer wann eingreift.</p>
   </div>
-  <div class="prose">
-    <p>Für jede Aufgabe wird festgelegt, wie der Agent bei Problemen reagiert. Er darf einen Fehler nicht verschleiern oder unkontrolliert weitermachen. Stattdessen gilt ein gestuftes Vorgehen.</p>
-    <ul>
-      <li><strong>Wiederholen</strong> bedeutet, dass bei einem einmaligen, klaren Fehler der Schritt erneut versucht wird</li>
-      <li><strong>Zurückstellen</strong> bedeutet, dass die Aufgabe angehalten und zur späteren Bearbeitung markiert wird</li>
-      <li><strong>Eskalieren</strong> bedeutet, dass ab einer festgelegten Schwelle ein Mensch hinzugezogen wird</li>
-      <li><strong>Stoppen</strong> bedeutet, dass der Agent bei kritischen Fehlern anhält, statt weiter zu handeln</li>
-    </ul>
-    <div class="callout">
-      <p><strong>Der Mensch bleibt die letzte Instanz.</strong> Es gibt immer eine Person, die benachrichtigt wird und eingreifen kann, rund um die Uhr, wenn die Aufgabe es erfordert.</p>
+  <div class="section-body">
+    <div class="prose">
+      <p>Für jede Aufgabe wird festgelegt, wie der Agent bei Problemen reagiert. Er darf einen Fehler nicht verschleiern oder unkontrolliert weitermachen. Stattdessen gilt ein gestuftes Vorgehen.</p>
+      <ul class="escalation">
+        <li><strong>Wiederholen</strong> bedeutet, dass bei einem einmaligen, klaren Fehler der Schritt erneut versucht wird</li>
+        <li><strong>Zurückstellen</strong> bedeutet, dass die Aufgabe angehalten und zur späteren Bearbeitung markiert wird</li>
+        <li><strong>Eskalieren</strong> bedeutet, dass ab einer festgelegten Schwelle ein Mensch hinzugezogen wird</li>
+        <li><strong>Stoppen</strong> bedeutet, dass der Agent bei kritischen Fehlern anhält, statt weiter zu handeln</li>
+      </ul>
+      <div class="callout">
+        <p><strong>Der Mensch bleibt die letzte Instanz.</strong> Es gibt immer eine Person, die benachrichtigt wird und eingreifen kann, rund um die Uhr, wenn die Aufgabe es erfordert.</p>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="wrap section">
+<section class="wrap section section--split">
   <div class="section-head">
     <h2 class="h2">Verantwortlichkeit</h2>
   </div>
-  <div class="prose">
-    <p>Ein Agent kann Aufgaben übernehmen, aber keine Verantwortung. Die Verantwortung bleibt bei den Menschen, die ihn einsetzen. Das muss von Anfang an klar sein, nicht nur rechtlich, sondern auch im täglichen Umgang.</p>
-    <p>Deshalb wird für jeden Agenten festgelegt, <strong>wer</strong> für ihn verantwortlich ist, wer die Freigabe erteilt, wer Ergebnisse prüft und wer im Fehlerfall entscheidet. Ohne diese Zuordnung wird ein Agent nicht in den Betrieb übernommen.</p>
-    <p>Diese Seite beschreibt bewusst die Grundlagen des sicheren Betriebs. Was davon für Ihren konkreten Fall zutrifft, klären wir im Gespräch, mit Blick auf Ihre Branche, Ihre Daten und Ihre gesetzlichen Anforderungen.</p>
+  <div class="section-body">
+    <div class="prose">
+      <p>Ein Agent kann Aufgaben übernehmen, aber keine Verantwortung. Die Verantwortung bleibt bei den Menschen, die ihn einsetzen. Das muss von Anfang an klar sein, nicht nur rechtlich, sondern auch im täglichen Umgang.</p>
+      <p>Deshalb wird für jeden Agenten festgelegt, <strong>wer</strong> für ihn verantwortlich ist, wer die Freigabe erteilt, wer Ergebnisse prüft und wer im Fehlerfall entscheidet. Ohne diese Zuordnung wird ein Agent nicht in den Betrieb übernommen.</p>
+      <p>Diese Seite beschreibt bewusst die Grundlagen des sicheren Betriebs. Was davon für Ihren konkreten Fall zutrifft, klären wir im Gespräch, mit Blick auf Ihre Branche, Ihre Daten und Ihre gesetzlichen Anforderungen.</p>
+    </div>
   </div>
 </section>
 
 <section class="cta-section">
+  <canvas class="scene" data-scene="tower" aria-hidden="true"></canvas>
   <div class="wrap">
     <div class="cta">
       <h2>Sicher betreiben statt einfach laufen lassen</h2>
       <p>Wenn Sie einen Agenten einsetzen möchten, klären wir gemeinsam die Rahmenbedingungen für einen kontrollierten Betrieb.</p>
       <div class="cta-actions">
-        <a class="btn-invert" href="https://tidycal.com/oliver-kiessler/30-minute-meeting" target="_blank" rel="noopener">Termin buchen</a>
-        <a class="btn-invert-outline" href="mailto:mail@ki-automatisierer.com">E-Mail schreiben</a>
+        <a class="btn btn-primary" href="https://tidycal.com/oliver-kiessler/30-minute-meeting" target="_blank" rel="noopener">Termin buchen</a>
+        <a class="btn btn-secondary" href="mailto:mail@ki-automatisierer.com">E-Mail schreiben</a>
       </div>
     </div>
   </div>
 </section>
+
+</main>
 
 <footer class="footer">
   <div class="wrap">
     <div class="footer-grid">
       <div>
         <a class="brand" href="index.html">
-          <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="7" width="14" height="12" rx="3"></rect><path d="M12 7V4M9 12h.01M15 12h.01M9 16h6"></path></svg></span>
+          <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 8h16v12H4zM12 8V4M9 13h.01M15 13h.01M9 17h6"></path></svg></span>
           <span class="brand-name">KI-Agenten</span>
         </a>
         <p class="footer-about">Ich entwickle, implementiere und betreibe KI-Agenten für Unternehmen.</p>
@@ -215,17 +240,5 @@
   </div>
 </footer>
 
-<script>
-(function () {
-  var toggle = document.querySelector('.nav-toggle');
-  var nav = document.querySelector('.nav');
-  if (!toggle || !nav) { return; }
-  toggle.addEventListener('click', function () {
-    var open = nav.classList.toggle('nav-open');
-    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-    toggle.setAttribute('aria-label', open ? 'Menü schließen' : 'Menü öffnen');
-  });
-})();
-</script>
 </body>
 </html>

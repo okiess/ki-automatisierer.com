@@ -21,34 +21,46 @@
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#A6D6FF">
+<link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
+<script src="js/scene-math.js" defer></script>
+<script src="js/scene.js" defer></script>
+<script src="js/site.js" defer></script>
 </head>
-<body>
+<body class="page-einsatzfelder">
+<a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
 
-<header class="wrap nav">
+<header class="site-header">
+<div class="wrap nav">
   <a class="brand" href="index.html" aria-label="KI-Agenten, Startseite">
-    <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="7" width="14" height="12" rx="3"></rect><path d="M12 7V4M9 12h.01M15 12h.01M9 16h6"></path></svg></span>
+    <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 8h16v12H4zM12 8V4M9 13h.01M15 13h.01M9 17h6"></path></svg></span>
     <span class="brand-name">KI-Agenten</span>
   </a>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Menü öffnen">
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Menü öffnen">
     <span class="nav-toggle-bar"></span>
     <span class="nav-toggle-bar"></span>
     <span class="nav-toggle-bar"></span>
   </button>
   <nav class="nav-links" id="nav-menu" aria-label="Hauptnavigation">
-    <a href="index.html">Start</a>
-    <a href="skill-entwicklung.html">Skills</a>
-    <a href="implementation.html">Implementation</a>
-    <a href="agenten-betrieb.html">Betrieb</a>
-    <a href="einsatzfelder.html">Einsatzfelder</a>
-    <a class="btn-nav" href="https://tidycal.com/oliver-kiessler/30-minute-meeting" target="_blank" rel="noopener">Termin buchen</a>
+    <a class="tab" href="index.html">Start</a>
+    <a class="tab tab-skill" href="skill-entwicklung.html">Skills</a>
+    <a class="tab tab-implementation" href="implementation.html">Implementation</a>
+    <a class="tab tab-betrieb" href="agenten-betrieb.html">Betrieb</a>
+    <a class="tab tab-einsatzfelder" href="einsatzfelder.html" aria-current="page">Einsatzfelder</a>
+    <a class="btn btn-nav" href="https://tidycal.com/oliver-kiessler/30-minute-meeting" target="_blank" rel="noopener">Termin buchen</a>
   </nav>
+</div>
 </header>
 
-<section class="wrap page-intro">
+<main id="inhalt">
+<section class="hero page-intro">
+  <canvas class="scene" data-scene="towers" aria-hidden="true"></canvas>
+  <div class="wrap hero-copy">
   <p class="kicker">Einsatzfelder</p>
-  <h1>Wo Agenten im Unternehmen <em>wirklich</em> helfen</h1>
+  <h1><span class="line">Wo Agenten im</span> <span class="line">Unternehmen</span> <span class="line"><em>wirklich</em> helfen</span></h1>
   <p class="lead">Agenten sind kein Selbstzweck. Sie lohnen sich dort, wo wiederkehrende Arbeit viel Zeit bindet, aber klaren Regeln folgt. Drei Felder zeigen, wie die Arbeit zwischen Agent und Mensch aufgeteilt wird, und was jeweils beim Menschen bleibt.</p>
+  </div>
 </section>
 
 <section class="wrap section">
@@ -61,7 +73,7 @@
           <dt>Ausgangslage</dt>
           <dd>Wissen liegt verteilt in Handbüchern, Wikis, FAQs, E-Mails und Datenbanken. Mitarbeitende suchen lange, fragen Kolleginnen und Kollegen oder verlassen sich auf veraltete Unterlagen.</dd>
         </div>
-        <div class="dl-row">
+        <div class="dl-row dl-row--agent">
           <dt>Der Agent übernimmt</dt>
           <dd>Er durchsucht die vorhandenen Quellen, bündelt die passenden Informationen und liefert fundierte Antworten, mit Verweis auf die Quelle, aus der sie stammen.</dd>
         </div>
@@ -83,7 +95,7 @@
           <dt>Ausgangslage</dt>
           <dd>Daten werden von Hand erfasst, Formulare abgearbeitet und Einträge zwischen Systemen übertragen. Die Arbeit ist repetitiv, fehleranfällig und kaum wertschöpfend.</dd>
         </div>
-        <div class="dl-row">
+        <div class="dl-row dl-row--agent">
           <dt>Der Agent übernimmt</dt>
           <dd>Er liest eingehende Informationen, überträgt sie in die richtigen Systeme und prüft dabei auf Vollständigkeit und offensichtliche Fehler.</dd>
         </div>
@@ -105,7 +117,7 @@
           <dt>Ausgangslage</dt>
           <dd>Für Berichte und Entscheidungen werden regelmäßig Informationen aus verschiedenen Quellen zusammengesucht und aufbereitet. Das ist ein wiederkehrender, oft unterschätzter Zeitaufwand.</dd>
         </div>
-        <div class="dl-row">
+        <div class="dl-row dl-row--agent">
           <dt>Der Agent übernimmt</dt>
           <dd>Er sammelt die benötigten Informationen, gleicht sie ab und erstellt einen strukturierten Entwurf mit den belegten Einzelheiten.</dd>
         </div>
@@ -127,30 +139,33 @@
   <div class="wrap">
     <h2 class="h2">Ihr Fall ist anders?</h2>
     <div class="section-head">
-      <p class="copy" style="margin: 0;">Diese drei Felder sind nur ein Ausgangspunkt. Ob sich Ihre konkrete Aufgabe für einen Agenten eignet, klären wir im Gespräch, ehrlich und ohne Versprechungen, die ein Agent nicht halten kann.</p>
+      <p class="copy">Diese drei Felder sind nur ein Ausgangspunkt. Ob sich Ihre konkrete Aufgabe für einen Agenten eignet, klären wir im Gespräch, ehrlich und ohne Versprechungen, die ein Agent nicht halten kann.</p>
     </div>
   </div>
 </section>
 
 <section class="cta-section">
+  <canvas class="scene" data-scene="tower" aria-hidden="true"></canvas>
   <div class="wrap">
     <div class="cta">
       <h2>Passt ein Agent zu Ihrer Aufgabe?</h2>
       <p>Beschreiben Sie mir den Ablauf, der heute Zeit kostet. Ich sage Ihnen offen, ob und wie ein Agent ihn übernehmen kann.</p>
       <div class="cta-actions">
-        <a class="btn-invert" href="https://tidycal.com/oliver-kiessler/30-minute-meeting" target="_blank" rel="noopener">Termin buchen</a>
-        <a class="btn-invert-outline" href="mailto:mail@ki-automatisierer.com">E-Mail schreiben</a>
+        <a class="btn btn-primary" href="https://tidycal.com/oliver-kiessler/30-minute-meeting" target="_blank" rel="noopener">Termin buchen</a>
+        <a class="btn btn-secondary" href="mailto:mail@ki-automatisierer.com">E-Mail schreiben</a>
       </div>
     </div>
   </div>
 </section>
+
+</main>
 
 <footer class="footer">
   <div class="wrap">
     <div class="footer-grid">
       <div>
         <a class="brand" href="index.html">
-          <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="7" width="14" height="12" rx="3"></rect><path d="M12 7V4M9 12h.01M15 12h.01M9 16h6"></path></svg></span>
+          <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 8h16v12H4zM12 8V4M9 13h.01M15 13h.01M9 17h6"></path></svg></span>
           <span class="brand-name">KI-Agenten</span>
         </a>
         <p class="footer-about">Ich entwickle, implementiere und betreibe KI-Agenten für Unternehmen.</p>
@@ -177,17 +192,5 @@
   </div>
 </footer>
 
-<script>
-(function () {
-  var toggle = document.querySelector('.nav-toggle');
-  var nav = document.querySelector('.nav');
-  if (!toggle || !nav) { return; }
-  toggle.addEventListener('click', function () {
-    var open = nav.classList.toggle('nav-open');
-    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-    toggle.setAttribute('aria-label', open ? 'Menü schließen' : 'Menü öffnen');
-  });
-})();
-</script>
 </body>
 </html>

@@ -22,16 +22,30 @@ Static HTML website for ki-automatisierer.com, an independent German landing pag
 - `einsatzfelder.html` — Use cases: internal knowledge work, backoffice, research and reports
 - `impressum.html` — German legal imprint (content unchanged)
 - `datenschutz.html` — German privacy policy (content unchanged)
-- `styles.css` — Shared stylesheet (same brand colors and fonts as the .de site)
+- `styles.css` — Shared stylesheet, all design tokens in `:root`
+- `js/site.js` — Navigation, illustration playback, scene lifecycle (visibility, pause button, reduced motion)
+- `js/scene.js` — WebGL2 paper scenes, one vertex shader with several formations
+- `js/scene-math.js` — Pure camera math, unit-tested in `tests/`
 - `sitemap.xml` — XML sitemap for search engines
 - `robots.txt` — Unchanged
 - `CNAME` — GitHub Pages domain configuration (unchanged)
 - `.nojekyll` — Unchanged
 
+## Design System
+
+- **Idea:** office paper. Loose sheets become sorted ones. Sharp corners, no pills, no gradients.
+- **Color:** carbon blue `--blue` plus carbon copy paper colors. **No orange or warm terracotta tones, no Cologne theme.** Each service owns one paper color in navigation, home page and its own page: Skills yellow, Implementation pink, Betrieb mint, Einsatzfelder sky.
+- **Type:** Archivo (variable width) for headings, Instrument Sans for text. Emphasis in an `<h1>` is `<em>`, which switches to the wide cut instead of changing the color.
+- **Scenes:** `<canvas class="scene" data-scene="sort|rolodex|ribbon|wall|towers|tower">`. Sheet positions are a pure function of index and time. Colors are read from the CSS properties `--scene-ground` and `--sheet-0` to `--sheet-4`, which must be hex values.
+- **Motion:** sheets arrive askew and get straightened. Everything respects `prefers-reduced-motion`, and every hero has a pause button.
+
 ## Development Notes
 
 - No build tools, package managers, or frameworks; no external CDNs, no trackers
 - All styling is in `styles.css`; HTML files are semantic and mobile-first (usable from 360px)
+- Scripts are plain deferred files without modules, so the pages also work when opened from disk
+- Unit tests: `node --test "tests/*.test.js"`
+- Layout breakpoint is 900px, in `styles.css` and as `WIDE_LAYOUT` in `js/scene.js`
 - Keyboard visibility via `:focus-visible`; sufficient contrast
 - Content is German, "Sie" form, nationwide/remote positioning
 - Each page has exactly one `<h1>`, its own `<title>`, `meta description`, canonical, Open Graph, and Twitter Card tags
