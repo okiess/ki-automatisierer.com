@@ -18,7 +18,7 @@ Static HTML website for ki-automatisierer.com, an independent German landing pag
 
 - `index.html` — Landing page: what an agent does in operation, three service blocks (skill development, implementation, operation), short process, contact CTA
 - `skill-entwicklung.html` — How an agent's capabilities are defined, bounded, tested, and evolved: tasks, tools, context, quality checks
-- `implementation.html` — Connecting an agent to existing systems and data sources, including the stack section (Hermes Agent, Orca, T3 Node, MCP)
+- `implementation.html` — Connecting an agent to existing systems and data sources, including the stack section (Hermes Agent, Orca, T3 Code, MCP)
 - `agenten-betrieb.html` — The focus page: guardrails, monitoring and logging, cost control, rights and access, error cases and escalation, accountability
 - `einsatzfelder.html` — Use cases: internal knowledge work, backoffice, research and reports
 - `impressum.html` — German legal imprint (content unchanged)
