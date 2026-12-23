@@ -30,6 +30,12 @@
     ]);
   }
 
+  /* Widens the vertical angle on slim canvases, so the framed width stays visible. */
+  function fitFov(fovDegrees, aspect, framedAspect) {
+    var widening = Math.max(1, framedAspect / aspect);
+    return (Math.atan(Math.tan((fovDegrees * Math.PI) / 360) * widening) * 360) / Math.PI;
+  }
+
   function lookAt(eye, target) {
     var z = normalize(subtract(eye, target));
     var x = normalize(cross([0, 1, 0], z));
@@ -93,6 +99,7 @@
 
   return {
     perspective: perspective,
+    fitFov: fitFov,
     lookAt: lookAt,
     multiply: multiply,
     projectToPixels: projectToPixels,

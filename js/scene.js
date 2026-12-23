@@ -16,6 +16,9 @@
   var MAX_PIXEL_RATIO = 2;
   var GATE_BARS = 4;
   var LABEL_MARGIN = 12;
+  /* Canvas proportions the cameras are framed for. */
+  var WIDE_ASPECT = 1.72;
+  var COMPACT_ASPECT = 1;
   var WIDE_LAYOUT = 900; /* matches the breakpoint in styles.css */
 
   /* Formation ids are shared with the vertex shader. */
@@ -34,7 +37,7 @@
     sort: {
       formation: FORMATION.sort, count: 522, still: 21, gate: true,
       wide: { eye: [8.4, 5.4, 11.2], target: [0, -0.5, 0], fov: 38, shift: [0.46, 0.08], clear: clearLeft(0, 0.1) },
-      narrow: { eye: [8.4, 5.8, 11.2], target: [0, -0.3, 0], fov: 38, shift: [0, 0.02], clear: clearTop(0.96, 0.84) },
+      narrow: { eye: [8.4, 5.8, 11.2], target: [0, -0.3, 0], fov: 38, shift: [0, 0.02], clear: clearTop(0.96, 0.84), aspect: 0.78 },
       anchors: { task: [-0.6, 2.5, 1.6], tools: [2.2, 1.7, -0.6], agent: [2.5, 0, 3.2], result: [2.3, -2.5, -1.2] }
     },
     rolodex: {
@@ -45,7 +48,7 @@
     },
     ribbon: {
       formation: FORMATION.ribbon, count: 92, still: 3,
-      wide: { eye: [2.6, 3.4, 10.4], target: [0, 0, 0], fov: 43, shift: [0.47, -0.02] },
+      wide: { eye: [2.6, 3.4, 10.4], target: [0, 0, 0], fov: 49, shift: [0.5, -0.02] },
       narrow: { eye: [2.6, 3.4, 10.4], target: [0, 0, 0], fov: 38, shift: [0, 0] }
     },
     wall: {
@@ -503,8 +506,10 @@
     var p = this.pointer;
     var clear = view.clear || KEEP_ALL;
     var aspect = this.width / this.height;
+    var framedAspect = view.aspect || (view === this.config.wide ? WIDE_ASPECT : COMPACT_ASPECT);
+    var fov = M.fitFov(view.fov, aspect, framedAspect);
     var eye = [view.eye[0] + p.x * 0.7, view.eye[1] + p.y * 0.4, view.eye[2]];
-    var viewProjection = M.multiply(M.perspective(view.fov, aspect, 0.1, 60), M.lookAt(eye, view.target));
+    var viewProjection = M.multiply(M.perspective(fov, aspect, 0.1, 60), M.lookAt(eye, view.target));
     var distance = Math.hypot(eye[0] - view.target[0], eye[1] - view.target[1], eye[2] - view.target[2]);
 
     gl.viewport(0, 0, this.canvas.width, this.canvas.height);
@@ -523,7 +528,7 @@
     gl.uniform3fv(u.uMark, this.mark);
     gl.uniform2f(u.uFog, distance * 1.05, distance * 1.9);
     gl.uniform3fv(u.uEye, eye);
-    gl.uniform3fv(u.uRay, M.rayDirection(eye, view.target, view.fov, aspect, [p.x - view.shift[0], p.y - view.shift[1]]));
+    gl.uniform3fv(u.uRay, M.rayDirection(eye, view.target, fov, aspect, [p.x - view.shift[0], p.y - view.shift[1]]));
     gl.uniform1f(u.uPointerForce, p.force);
     gl.uniform1f(u.uIntro, this.intro);
     gl.uniform2fv(u.uClearAxis, clear.axis);

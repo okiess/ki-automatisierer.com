@@ -144,7 +144,7 @@ em { font-style: normal; font-stretch: 125%; letter-spacing: -0.035em; }
 .scene-label { position: absolute; left: 0; top: 0; }
 .scene-label > span { position: absolute; left: 0; transform: translateY(-50%); padding: 7px 13px; background: var(--ink); color: #FFF; font-weight: 600; font-size: 15px; line-height: 1.2; white-space: nowrap; }
 .scene-label--agent > span { background: #FFF; color: var(--blue); font-family: var(--display); font-weight: 800; font-size: 24px; letter-spacing: -0.02em; padding: 9px 16px; }
-.scene:not(.is-ready) + .scene-labels { display: none; }
+.scene:not(.is-ready) + .scene-labels { visibility: hidden; }
 
 /* ── Hero on service pages ── */
 .page-intro { --scene-ground: var(--page); min-height: min(calc(100svh - var(--header-height)), 860px); display: grid; align-items: center; }
@@ -392,6 +392,17 @@ em { font-style: normal; font-stretch: 125%; letter-spacing: -0.035em; }
 ::view-transition-group(header) { z-index: 10; }
 
 /* ── Smaller screens ── */
+@media (min-width: 900px) {
+  /* Copy stays on its half, the scene has the other one. */
+  .hero .lead { max-width: min(28em, 40vw); }
+}
+@media (min-width: 900px) and (max-height: 800px) {
+  .hero-home h1 { font-size: clamp(48px, min(9.2vw, 12.6svh), 164px); margin-bottom: 0.24em; }
+  .hero-home .hero-copy { padding-top: 12px; padding-bottom: 28px; }
+  .hero .lead { font-size: 18px; }
+  .hero-cta { margin-top: 22px; }
+}
+
 @media (max-width: 1099px) {
   .field-card { grid-template-columns: 1fr; }
   .tab { padding: 0 13px; }

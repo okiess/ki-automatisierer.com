@@ -39,6 +39,12 @@ test('a viewing ray hits the point that is projected to the same clip position',
   ray.forEach((value, i) => close(value, expected[i], `axis ${i}`));
 });
 
+test('fitFov keeps the framed width visible on slim canvases', () => {
+  const halfWidth = (fov, aspect) => Math.tan((fov * Math.PI) / 360) * aspect;
+  close(halfWidth(M.fitFov(38, 1.1, 1.72), 1.1), halfWidth(38, 1.72), 'half width');
+  close(M.fitFov(38, 2.4, 1.72), 38, 'wide canvases stay as framed');
+});
+
 test('random numbers are deterministic and stay in [0, 1)', () => {
   const a = M.createRandom(7);
   const b = M.createRandom(7);

@@ -72,6 +72,13 @@
     });
     canvases.forEach(function (canvas) { resizing.observe(canvas); });
 
+    /* Label widths change once the web fonts are in. */
+    document.fonts.ready.then(function () {
+      stage.entries.forEach(function (entry) {
+        if (entry.scene) { entry.scene.resize(); entry.scene.draw(); }
+      });
+    });
+
     window.addEventListener('pointermove', function (event) {
       if (event.pointerType !== 'touch') { stage.pointTo(event.clientX, event.clientY); }
     }, { passive: true });
