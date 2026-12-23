@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KI-Agenten betreiben mit Guardrails und Monitoring</title>
+<meta name="description" content="Der sichere Betrieb von KI-Agenten umfasst Guardrails, Monitoring und Protokollierung, Kostenkontrolle, Rechte und Zugriff, Fehlerfälle, Eskalation und Verantwortlichkeit.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://ki-automatisierer.com/agenten-betrieb.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ki-automatisierer.com/agenten-betrieb.html">
+<meta property="og:title" content="KI-Agenten betreiben mit Guardrails und Monitoring">
+<meta property="og:description" content="Der sichere Betrieb von KI-Agenten umfasst Guardrails, Monitoring und Protokollierung, Kostenkontrolle, Rechte, Fehlerfälle und Verantwortlichkeit.">
+<meta property="og:image" content="https://ki-automatisierer.com/og-image.png">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="ki-automatisierer.com">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="KI-Agenten betreiben mit Guardrails und Monitoring">
+<meta name="twitter:description" content="Der sichere Betrieb von KI-Agenten umfasst Guardrails, Monitoring, Kostenkontrolle, Rechte, Fehlerfälle und Verantwortlichkeit.">
+<meta name="twitter:image" content="https://ki-automatisierer.com/og-image.png">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#9BE8C0">
+<link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script src="js/scene-math.js" defer></script>
+<script src="js/scene.js" defer></script>
+<script src="js/site.js" defer></script>
+</head>
+<body class="page-betrieb">
+<a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="site-header">
+<div class="wrap nav">
+  <a class="brand" href="index.html" aria-label="KI-Agenten, Startseite">
+    <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 8h16v12H4zM12 8V4M9 13h.01M15 13h.01M9 17h6"></path></svg></span>
+    <span class="brand-name">KI-Agenten</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Menü öffnen">
+    <span class="nav-toggle-bar"></span>
+    <span class="nav-toggle-bar"></span>
+    <span class="nav-toggle-bar"></span>
+  </button>
+  <nav class="nav-links" id="nav-menu" aria-label="Hauptnavigation">
+    <a class="tab" href="index.html">Start</a>
+    <a class="tab tab-skill" href="skill-entwicklung.html">Skills</a>
+    <a class="tab tab-implementation" href="implementation.html">Implementation</a>
+    <a class="tab tab-betrieb" href="agenten-betrieb.html" aria-current="page">Betrieb</a>
+    <a class="tab tab-einsatzfelder" href="einsatzfelder.html">Einsatzfelder</a>
+    <a class="btn btn-nav" href="https://tidycal.com/oliver-kiessler/30-minute-meeting" target="_blank" rel="noopener">Termin buchen</a>
+  </nav>
+</div>
+</header>
+
+<main id="inhalt">
+<section class="hero page-intro">
+  <canvas class="scene" data-scene="wall" aria-hidden="true"></canvas>
+  <div class="wrap hero-copy">
+  <p class="kicker">Agenten-Betrieb</p>
+  <h1><span class="line">Damit Ihr Agent</span> <span class="line"><em>kontrolliert</em></span> <span class="line">läuft</span></h1>
+  <p class="lead">Ein Agent, der selbstständig handelt, braucht einen Rahmen, der dieses Handeln sicher macht. Guardrails, Überwachung, Kostenkontrolle, Rechte und klare Verantwortlichkeiten entscheiden darüber, ob ein Agent zuverlässig arbeitet oder zum Risiko wird. Hier erfahren Sie, worauf es ankommt, wenn Sie ihn selbst betreiben.</p>
+  </div>
+</section>
+
+<section class="wrap section section--split">
+  <div class="section-head">
+    <h2 class="h2">Guardrails</h2>
+    <p class="copy">Guardrails sind die Leitplanken, innerhalb derer sich der Agent bewegt. Sie werden vor dem Start festgelegt und technisch durchgesetzt, nicht nur als Absicht, sondern als Regel, die das System erzwingt.</p>
+  </div>
+  <div class="section-body">
+    <div class="cards">
+      <div class="card">
+        <h3>Verhaltensgrenzen</h3>
+        <p>Was der Agent tun darf und was nie. Klare Verbote stehen über jeder einzelnen Fähigkeit.</p>
+      </div>
+      <div class="card">
+        <h3>Freigabegrenzen</h3>
+        <p>Bis zu welchem Wert oder welcher Tragweite der Agent selbstständig handelt, ab wann ein Mensch freigeben muss.</p>
+      </div>
+      <div class="card">
+        <h3>Daten-Grenzen</h3>
+        <p>Welche Daten der Agent sehen darf und welche nicht, und wohin Daten fließen dürfen.</p>
+      </div>
+      <div class="card">
+        <h3>Zeit- und Mengengrenzen</h3>
+        <p>Obergrenzen für Laufzeit, Anzahl der Aktionen und Umfang, damit ein Fehler nicht endlos weiterläuft.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap section section--split">
+  <div class="section-head">
+    <h2 class="h2">Monitoring &amp; Protokollierung</h2>
+    <p class="copy">Was ein Agent tut, darf nicht im Verborgenen geschehen. Jeder Schritt wird festgehalten, damit er später nachvollzogen und geprüft werden kann.</p>
+  </div>
+  <div class="section-body">
+    <div class="two-col">
+      <div class="prose">
+        <ul>
+          <li>Das <strong>Schrittprotokoll</strong> hält fest, welche Aufgabe, welche Überlegung, welche Aktion und welches Ergebnis vorliegen</li>
+          <li>Der <strong>Systemzustand</strong> behält Auslastung, Laufzeiten, Fehler und Ausfälle im Blick</li>
+          <li>Die <strong>Benachrichtigungen</strong> sorgen dafür, dass Sie bei Auffälligkeiten zeitnah informiert werden</li>
+        </ul>
+      </div>
+      <div class="prose">
+        <p>Das Protokoll dient mehreren Zwecken zugleich. Es ermöglicht die Kontrolle im Nachhinein, hilft bei der Fehlersuche und liefert die Grundlage, um Skills zu verbessern.</p>
+        <p>Wichtig ist dabei die <strong>Auswertbarkeit</strong>. Ein Protokoll, das niemand liest, schützt nicht. Deshalb werden die entscheidenden Kennzahlen aufbereitet und regelmäßig angesehen.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="dark-section">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">Kostenkontrolle</p>
+      <h2 class="h2">Kosten im Griff behalten</h2>
+      <p class="copy">Agenten verursachen laufende Kosten, etwa für Sprachmodelle und Infrastruktur. Diese Kosten sind steuerbar, wenn sie sichtbar gemacht und begrenzt werden.</p>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <h3>Budgets</h3>
+        <p>Pro Agent, Aufgabe oder Zeitraum wird ein Limit gesetzt, das nicht überschritten wird.</p>
+      </div>
+      <div class="card">
+        <h3>Verbrauch sichtbar</h3>
+        <p>Wer wie viel verbraucht, wird transparent ausgewiesen, statt einer unübersichtlichen Sammelrechnung.</p>
+      </div>
+      <div class="card">
+        <h3>Alarme</h3>
+        <p>Bei Annäherung an ein Limit wird gewarnt, bevor es zum Stopp oder zur Überraschung kommt.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap section section--split">
+  <div class="section-head">
+    <h2 class="h2">Rechte &amp; Zugriff</h2>
+  </div>
+  <div class="section-body">
+    <div class="two-col">
+      <div class="prose">
+        <p>Im Betrieb gilt derselbe Grundsatz wie bei der Implementation. Der Agent bekommt nur die Rechte, die er für seine Aufgabe braucht. Das Prinzip der <strong>minimalen Berechtigung</strong> wird laufend überprüft und angepasst.</p>
+        <p>Zugangsdaten werden regelmäßig geprüft und rotiert. Nicht mehr benötigte Zugänge werden entzogen. So bleibt die Angriffsfläche so klein wie möglich.</p>
+      </div>
+      <div class="prose">
+        <ul>
+          <li>Getrennte Zugänge je Aufgabe statt eines allmächtigen Kontos</li>
+          <li>Schreibrechte nur dort, wo sie wirklich gebraucht werden</li>
+          <li>Regelmäßige Prüfung und Rotation der Zugangsdaten</li>
+          <li>Sofortiger Entzug bei Wegfall einer Aufgabe</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap section section--split">
+  <div class="section-head">
+    <h2 class="h2">Fehlerfälle &amp; Eskalation</h2>
+    <p class="copy">Fehler sind kein Ausnahmefall, sondern Teil des Betriebs. Entscheidend ist, was passiert, wenn sie auftreten, und wer wann eingreift.</p>
+  </div>
+  <div class="section-body">
+    <div class="prose">
+      <p>Für jede Aufgabe wird festgelegt, wie der Agent bei Problemen reagiert. Er darf einen Fehler nicht verschleiern oder unkontrolliert weitermachen. Stattdessen gilt ein gestuftes Vorgehen.</p>
+      <ul class="escalation">
+        <li><strong>Wiederholen</strong> bedeutet, dass bei einem einmaligen, klaren Fehler der Schritt erneut versucht wird</li>
+        <li><strong>Zurückstellen</strong> bedeutet, dass die Aufgabe angehalten und zur späteren Bearbeitung markiert wird</li>
+        <li><strong>Eskalieren</strong> bedeutet, dass ab einer festgelegten Schwelle ein Mensch hinzugezogen wird</li>
+        <li><strong>Stoppen</strong> bedeutet, dass der Agent bei kritischen Fehlern anhält, statt weiter zu handeln</li>
+      </ul>
+      <div class="callout">
+        <p><strong>Der Mensch bleibt die letzte Instanz.</strong> Für jeden Agenten ist festgelegt, wer benachrichtigt wird und eingreifen kann.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap section section--split">
+  <div class="section-head">
+    <h2 class="h2">Verantwortlichkeit</h2>
+  </div>
+  <div class="section-body">
+    <div class="prose">
+      <p>Ein Agent kann Aufgaben übernehmen, aber keine Verantwortung. Die Verantwortung bleibt bei den Menschen, die ihn einsetzen. Das muss von Anfang an klar sein, nicht nur rechtlich, sondern auch im täglichen Umgang.</p>
+      <p>Deshalb wird für jeden Agenten festgelegt, <strong>wer</strong> für ihn verantwortlich ist, wer die Freigabe erteilt, wer Ergebnisse prüft und wer im Fehlerfall entscheidet. Ohne diese Zuordnung wird ein Agent nicht in den Betrieb übernommen.</p>
+      <p>Diese Seite beschreibt bewusst die Grundlagen des sicheren Betriebs. Was davon für Ihren konkreten Fall zutrifft, klären wir im Gespräch, mit Blick auf Ihre Branche, Ihre Daten und Ihre gesetzlichen Anforderungen. Den laufenden Betrieb und den Support übernehme ich nicht, beides liegt bei Ihrem Unternehmen.</p>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <canvas class="scene" data-scene="tower" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="cta">
+      <h2>Sicher betreiben statt einfach laufen lassen</h2>
+      <p>Wenn Sie einen Agenten einsetzen möchten, klären wir gemeinsam, was Sie für einen kontrollierten Betrieb brauchen.</p>
+      <div class="cta-actions">
+        <a class="btn btn-primary" href="https://tidycal.com/oliver-kiessler/30-minute-meeting" target="_blank" rel="noopener">Termin buchen</a>
+        <a class="btn btn-secondary" href="mailto:mail@ki-automatisierer.com">E-Mail schreiben</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html">
+          <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 8h16v12H4zM12 8V4M9 13h.01M15 13h.01M9 17h6"></path></svg></span>
+          <span class="brand-name">KI-Agenten</span>
+        </a>
+        <p class="footer-about">Ich entwickle und implementiere KI-Agenten für Unternehmen und zeige, wie man sie sicher betreibt.</p>
+      </div>
+      <div>
+        <strong>Leistungen</strong>
+        <div class="footer-list">
+          <a href="skill-entwicklung.html">Skill-Entwicklung</a>
+          <a href="implementation.html">Implementation</a>
+          <a href="agenten-betrieb.html">Agenten-Betrieb</a>
+          <a href="einsatzfelder.html">Einsatzfelder</a>
+        </div>
+      </div>
+      <div>
+        <strong>Rechtliches</strong>
+        <div class="footer-list">
+          <a href="impressum.html">Impressum</a>
+          <a href="datenschutz.html">Datenschutz</a>
+          <a href="https://oliver-kiessler.de/de/index.html" rel="me">oliver-kiessler.de</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-legal">© 2026 Oliver Kießler · <a href="mailto:mail@ki-automatisierer.com">mail@ki-automatisierer.com</a></div>
+  </div>
+</footer>
+
+</body>
+</html>
