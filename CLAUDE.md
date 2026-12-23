@@ -10,6 +10,7 @@ Static HTML website for ki-automatisierer.com, an independent German landing pag
 
 - **No `n8n`.** The word `n8n` and any workflow/automation marketing must not appear anywhere: not in text, meta tags, Schema.org, comments, or the sitemap. Verify with `grep -ri n8n` (no matches outside `.git`).
 - **Standalone site.** No links or references to ki-automatisierer-koeln.de. The two sites are independent. External references go only to `https://oliver-kiessler.de/de/index.html` and `https://oliver-kiessler.de/en/index.html`.
+- **No operation, no support.** Oliver develops and implements agents and explains how to operate them safely. He does not run them and offers no support. Never write or imply otherwise, including meta tags, Schema.org, footer, and `og-image.png`.
 - **No invented facts.** No numbers, customer names, references, certificates, or project examples that cannot be verified. State things generally and without figures.
 - **Do not delete** the redundant files `Website/`, `favicon2.ico`, and `.DS_Store`; only suggest cleanup.
 
