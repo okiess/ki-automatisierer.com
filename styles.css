@@ -345,9 +345,12 @@ em { font-style: normal; font-stretch: 125%; letter-spacing: -0.035em; }
 .legal-body { overflow-wrap: break-word; }
 .legal-body > div { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(32px, 5vw, 88px); padding: 32px 0 36px; border-top: 1px solid var(--rule); }
 .legal-body h2 { font-weight: 720; font-stretch: 92%; font-size: 25px; line-height: 1.15; letter-spacing: -0.015em; grid-row: 1 / span 9; }
-.legal-body p, .legal-body ul { grid-column: 2; max-width: 40em; margin: 0; }
+.legal-body p, .legal-body ul, .legal-body .callout { grid-column: 2; max-width: 40em; margin: 0; }
 .legal-body p + p, .legal-body p + ul, .legal-body ul + p { margin-top: 1em; }
 .legal-body ul { padding-left: 1.2em; }
+.legal-body li + li { margin-top: 0.4em; }
+.legal-body .callout { margin-top: 28px; padding: 26px 28px; animation: none; }
+.legal-body .callout p { font-size: inherit; line-height: inherit; }
 
 /* ── Motion: sheets arrive askew and get straightened ── */
 @media (prefers-reduced-motion: no-preference) {
@@ -451,7 +454,7 @@ em { font-style: normal; font-stretch: 125%; letter-spacing: -0.035em; }
   .section--split, .why-section .wrap { grid-template-columns: 1fr; }
   .section--split .section-head { position: static; margin-bottom: 28px; }
   .legal-body > div { grid-template-columns: 1fr; row-gap: 12px; }
-  .legal-body p, .legal-body ul { grid-column: 1; margin-top: 0 !important; }
+  .legal-body p, .legal-body ul, .legal-body .callout { grid-column: 1; margin-top: 0 !important; }
   .legal-body h2 { grid-row: auto; }
   .cta { min-height: 0; justify-content: flex-start; padding: 72px 0 var(--scene-space); }
 }

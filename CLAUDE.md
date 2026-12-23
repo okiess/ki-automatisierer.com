@@ -22,7 +22,7 @@ Static HTML website for ki-automatisierer.com, an independent German landing pag
 - `agenten-betrieb.html` — The focus page: guardrails, monitoring and logging, cost control, rights and access, error cases and escalation, accountability
 - `einsatzfelder.html` — Use cases: internal knowledge work, backoffice, research and reports
 - `impressum.html` — German legal imprint (content unchanged)
-- `datenschutz.html` — German privacy policy (content unchanged)
+- `datenschutz.html` — German privacy policy, specific to this site (GitHub Pages, Proton Mail, TidyCal, Google Meet). Update it whenever a service is added or removed
 - `styles.css` — Shared stylesheet, all design tokens in `:root`
 - `js/site.js` — Navigation, illustration playback, scene lifecycle (visibility, pause button, reduced motion)
 - `js/scene.js` — WebGL2 paper scenes, one vertex shader with several formations
