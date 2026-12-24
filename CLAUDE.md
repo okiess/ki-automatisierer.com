@@ -18,7 +18,7 @@ Static HTML website for ki-automatisierer.com, an independent German landing pag
 
 - `index.html` — Landing page: what an agent does in operation, two service blocks (skill development, implementation), division of work between Oliver and the client, contact CTA
 - `skill-entwicklung.html` — How an agent's capabilities are defined, bounded, tested, and evolved. A skill is introduced as a process, small skills combine into larger ones (`.nest` graphic), agents handle problems where a rigid process stops, then tasks, tools, context, quality checks
-- `implementation.html` — Connecting an agent to existing systems and data sources, including the building blocks (Skills and CLIs that Oliver develops, MCP servers that agents use, and the environment). Describe them from the agent's point of view. Hermes Agent, Orca and T3 Code are only examples of environments, never write that Oliver uses them and a short closing section on what clients should watch once the agent runs
+- `implementation.html` — Connecting an agent to existing systems and data sources, including the building blocks (Skills and CLIs that Oliver develops, MCP servers that agents use, and the environment) and a short closing section on what clients should watch once the agent runs. Describe the building blocks from the agent's point of view. Hermes Agent, Orca and T3 Code are only examples of environments, never write that Oliver uses them
 - `einsatzfelder.html` — Use cases: support and error analysis (a task for the client's agent, not a service Oliver offers), internal knowledge work, backoffice, research and reports
 - `impressum.html` — German legal imprint (content unchanged)
 - `datenschutz.html` — German privacy policy, specific to this site (GitHub Pages, Proton Mail, TidyCal, Google Meet). Update it whenever a service is added or removed
@@ -55,6 +55,6 @@ Static HTML website for ki-automatisierer.com, an independent German landing pag
 
 Deployed via GitHub Pages (CNAME file present). No build or deployment commands needed — files are served directly as static HTML.
 
-## Current Branch
+## Branches
 
-Active work happens on `feature/ki-agenten`. Do not merge into `main` and do not trigger a deployment from this branch.
+`main` is the live site: every push to it is published immediately. Make changes on a new feature branch and merge into `main` or push it only when Oliver says so.
