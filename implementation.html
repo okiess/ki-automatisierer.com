@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KI-Agenten implementieren und an Systeme anbinden</title>
-<meta name="description" content="Anbindung eines KI-Agenten an Ihre bestehenden Systeme und Datenquellen. Mit Hermes Agent, Orca, T3 Code und MCP, ohne lange Projektvorläufe.">
+<meta name="description" content="Anbindung eines KI-Agenten an Ihre bestehenden Systeme und Datenquellen. Mit Skills, CLIs und MCP.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://ki-automatisierer.com/implementation.html">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ki-automatisierer.com/implementation.html">
 <meta property="og:title" content="KI-Agenten implementieren und an Systeme anbinden">
-<meta property="og:description" content="Anbindung eines KI-Agenten an Ihre bestehenden Systeme und Datenquellen. Mit Hermes Agent, Orca, T3 Code und MCP.">
+<meta property="og:description" content="Anbindung eines KI-Agenten an Ihre bestehenden Systeme und Datenquellen. Mit Skills, CLIs und MCP.">
 <meta property="og:image" content="https://ki-automatisierer.com/og-image.png">
 <meta property="og:locale" content="de_DE">
 <meta property="og:site_name" content="ki-automatisierer.com">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="KI-Agenten implementieren und an Systeme anbinden">
-<meta name="twitter:description" content="Anbindung eines KI-Agenten an Ihre bestehenden Systeme und Datenquellen. Mit Hermes Agent, Orca, T3 Code und MCP.">
+<meta name="twitter:description" content="Anbindung eines KI-Agenten an Ihre bestehenden Systeme und Datenquellen. Mit Skills, CLIs und MCP.">
 <meta name="twitter:image" content="https://ki-automatisierer.com/og-image.png">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -46,9 +46,8 @@
     <a class="tab" href="index.html">Start</a>
     <a class="tab tab-skill" href="skill-entwicklung.html">Skills</a>
     <a class="tab tab-implementation" href="implementation.html" aria-current="page">Implementation</a>
-    <a class="tab tab-betrieb" href="agenten-betrieb.html">Betrieb</a>
     <a class="tab tab-einsatzfelder" href="einsatzfelder.html">Einsatzfelder</a>
-    <a class="btn btn-nav" href="https://tidycal.com/oliver-kiessler/30-minute-meeting" target="_blank" rel="noopener">Termin buchen</a>
+    <a class="btn btn-nav" href="mailto:mail@ki-automatisierer.com">Kontakt per E-Mail</a>
   </nav>
 </div>
 </header>
@@ -71,7 +70,7 @@
     <div class="two-col">
       <div class="prose">
         <p>Welche Systeme ein Agent ansprechen kann, hängt von Ihrer bestehenden Infrastruktur ab. Typische Anbindungen sind Schnittstellen (APIs), Dateiablagen, Datenbanken, E-Mail-Postfächer und interne Anwendungen.</p>
-        <p>Dabei geht es nicht darum, Ihre Systeme umzubauen. Der Agent nutzt die vorhandenen Zugänge, sofern sie sauber und mit klar geregelten Rechten verfügbar sind. Wo keine Schnittstelle existiert, wird geprüft, ob sich eine kleine, klar begrenzte Brücke lohnt.</p>
+        <p>Dabei geht es nicht darum, Ihre Systeme umzubauen. Der Agent nutzt die vorhandenen Zugänge, sofern sie sauber und mit klar geregelten Rechten verfügbar sind. Wo ein passender Zugang fehlt oder zu weit reichen würde, entwickle ich dafür ein kleines Kommandozeilen-Programm (CLI), das nur die nötigen Befehle kennt.</p>
       </div>
       <div class="prose">
         <ul>
@@ -89,34 +88,34 @@
 <section class="dark-section">
   <div class="wrap">
     <div class="section-head">
-      <p class="kicker">Der eingesetzte Stack</p>
-      <h2 class="h2">Womit Ihre Agenten gebaut und angebunden werden</h2>
-      <p class="copy">Ein fester, erprobter Satz an Bausteinen hält die Implementation schlank und wartbar. Jeder Baustein hat eine klare Aufgabe.</p>
+      <p class="kicker">Die Bausteine</p>
+      <h2 class="h2">Woraus Ihr Agent besteht</h2>
+      <p class="copy">Skills und CLIs entwickle ich individuell für Ihr Unternehmen. Dazu kommen MCP-Server und eine passende Umgebung.</p>
     </div>
     <div class="cards">
       <div class="card">
-        <div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect><rect x="9" y="9" width="6" height="6"></rect><line x1="9" y1="1" x2="9" y2="4"></line><line x1="15" y1="1" x2="15" y2="4"></line><line x1="9" y1="20" x2="9" y2="23"></line><line x1="15" y1="20" x2="15" y2="23"></line><line x1="20" y1="9" x2="23" y2="9"></line><line x1="20" y1="14" x2="23" y2="14"></line><line x1="1" y1="9" x2="4" y2="9"></line><line x1="1" y1="14" x2="4" y2="14"></line></svg></div>
-        <h3>Hermes Agent</h3>
-        <p>Die Laufzeitumgebung, in der der Agent Aufgaben annimmt, plant und ausführt.</p>
-        <span class="card-stack">Agenten-Laufzeit</span>
+        <div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6M8 14l2.5 2.5L16 11"></path></svg></div>
+        <h3>Skills</h3>
+        <p>Beschreiben dem Agenten Schritt für Schritt, wie er eine Aufgabe in Ihrem Unternehmen erledigt.</p>
+        <span class="card-stack">Wissen und Regeln</span>
       </div>
       <div class="card">
-        <div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg></div>
-        <h3>Orca</h3>
-        <p>Die Umgebung, in der Agenten entwickelt, orchestriert und überwacht werden.</p>
-        <span class="card-stack">Entwicklung &amp; Orchestrierung</span>
-      </div>
-      <div class="card">
-        <div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg></div>
-        <h3>T3 Code</h3>
-        <p>Die quelloffene Oberfläche, mit der ich Coding-Agenten bei der Entwicklung steuere, auch über mehrere Rechner hinweg.</p>
-        <span class="card-stack">Steuerung der Entwicklung</span>
+        <div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17l6-6-6-6M12 19h8"></path></svg></div>
+        <h3>CLIs</h3>
+        <p>Kleine Kommandozeilen-Programme, mit denen der Agent Ihre Systeme bedient. Jeder Befehl kann nur das, wofür er gebaut wurde.</p>
+        <span class="card-stack">Werkzeuge für den Agenten</span>
       </div>
       <div class="card">
         <div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></div>
         <h3>MCP</h3>
-        <p>Das Model Context Protocol ist ein offener Standard, um Agenten einheitlich mit Tools und Datenquellen zu verbinden.</p>
-        <span class="card-stack">Standard-Schnittstelle</span>
+        <p>Über MCP-Server nutzt der Agent weitere Tools und Datenquellen. MCP steht für Model Context Protocol, einen offenen Standard.</p>
+        <span class="card-stack">Zugang zu Tools und Daten</span>
+      </div>
+      <div class="card">
+        <div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg></div>
+        <h3>Umgebung</h3>
+        <p>Darin nimmt der Agent Aufgaben an und führt sie aus. Beispiele sind Hermes Agent, Orca und T3 Code.</p>
+        <span class="card-stack">Passend zu Ihrem Unternehmen</span>
       </div>
     </div>
   </div>
@@ -130,12 +129,11 @@
     <div class="prose">
       <p>Jede Anbindung vergrößert den Wirkungsbereich des Agenten, und damit die Verantwortung. Deshalb gilt bei der Implementation ein einfacher Grundsatz: <strong>So viel Zugriff wie nötig, so wenig wie möglich.</strong></p>
       <ul>
-        <li>Zugangsdaten werden getrennt und verschlüsselt verwaltet, nicht im Code abgelegt</li>
-        <li>Der Agent erhält eigene, eng begrenzte Zugänge statt der Rechte eines Mitarbeiters</li>
-        <li>Schreibende Aktionen werden gegenüber lesenden Aktionen klar getrennt</li>
-        <li>Test- und Produktivumgebung sind strikt voneinander getrennt</li>
+        <li>Zugangsdaten gehören weder in den Code noch in die Skills</li>
+        <li>Wo möglich, bekommt der Agent einen eigenen Zugang mit wenigen Rechten</li>
+        <li>Lesen und Schreiben sind getrennte Befehle, der Agent bekommt nur, was er braucht</li>
+        <li>Test- und Produktivumgebung bleiben getrennt, soweit Ihre Systeme das zulassen</li>
       </ul>
-      <p>Wie diese Grenzen im laufenden Betrieb überwacht werden, beschreibt die Seite zum <a href="agenten-betrieb.html">Agenten-Betrieb</a>.</p>
     </div>
   </div>
 </section>
@@ -159,7 +157,28 @@
       <div class="step">
         <span class="step-num">3 · Test &amp; Rollout</span>
         <h3>Schrittweise aktivieren</h3>
-        <p>Der Agent wird erst in der Testumgebung und dann schrittweise im Echtbetrieb aktiviert und lässt sich jederzeit zurücknehmen.</p>
+        <p>Der Agent wird erst in der Testumgebung und dann schrittweise im Alltag aktiviert. Bei Bedarf lässt er sich wieder abschalten.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap section section--split">
+  <div class="section-head">
+    <h2 class="h2">Und danach?</h2>
+  </div>
+  <div class="section-body">
+    <div class="prose">
+      <p>Darauf sollten Sie achten:</p>
+      <ul>
+        <li><strong>Grenzen:</strong> Was darf der Agent allein, und wann entscheidet ein Mensch?</li>
+        <li><strong>Protokoll:</strong> Ist nachvollziehbar, was er getan hat?</li>
+        <li><strong>Rechte:</strong> Hat er nur die Zugänge, die er wirklich braucht?</li>
+        <li><strong>Kosten:</strong> Passen Modell und Häufigkeit zur Aufgabe?</li>
+        <li><strong>Zuständigkeit:</strong> Wer ist verantwortlich und kann eingreifen?</li>
+      </ul>
+      <div class="callout">
+        <p><strong>Ein Agent kann Aufgaben übernehmen, aber keine Verantwortung.</strong></p>
       </div>
     </div>
   </div>
@@ -172,8 +191,8 @@
       <h2>Welche Systeme soll Ihr Agent nutzen?</h2>
       <p>Nennen Sie mir Ihre Anwendungen und Datenquellen. Ich prüfe, wie sie sich sauber und sicher anbinden lassen.</p>
       <div class="cta-actions">
-        <a class="btn btn-primary" href="https://tidycal.com/oliver-kiessler/30-minute-meeting" target="_blank" rel="noopener">Termin buchen</a>
-        <a class="btn btn-secondary" href="mailto:mail@ki-automatisierer.com">E-Mail schreiben</a>
+        <a class="btn btn-primary" href="mailto:mail@ki-automatisierer.com">Kontakt per E-Mail</a>
+        <a class="btn btn-secondary" href="https://tidycal.com/oliver-kiessler/30-minute-meeting" target="_blank" rel="noopener">Kennenlernen</a>
       </div>
     </div>
   </div>
@@ -189,14 +208,13 @@
           <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 8h16v12H4zM12 8V4M9 13h.01M15 13h.01M9 17h6"></path></svg></span>
           <span class="brand-name">KI-Agenten</span>
         </a>
-        <p class="footer-about">Ich entwickle und implementiere KI-Agenten für Unternehmen und zeige, wie man sie sicher betreibt.</p>
+        <p class="footer-about">Ich entwickle und implementiere KI-Agenten für Unternehmen.</p>
       </div>
       <div>
         <strong>Leistungen</strong>
         <div class="footer-list">
           <a href="skill-entwicklung.html">Skill-Entwicklung</a>
           <a href="implementation.html">Implementation</a>
-          <a href="agenten-betrieb.html">Agenten-Betrieb</a>
           <a href="einsatzfelder.html">Einsatzfelder</a>
         </div>
       </div>
