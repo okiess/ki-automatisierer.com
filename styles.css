@@ -306,6 +306,11 @@ em { font-style: normal; font-stretch: 125%; letter-spacing: -0.035em; }
 .dark-section .card:nth-child(2) { background: var(--pink); --tilt: 7deg; }
 .dark-section .card:nth-child(3) { background: var(--mint); --tilt: -8deg; }
 .dark-section .card:nth-child(4) { background: var(--sky); --tilt: 5deg; }
+.dark-section .card:nth-child(5) { --tilt: -6deg; }
+.dark-section .card:nth-child(6) { background: var(--yellow); --tilt: 4deg; }
+@media (min-width: 900px) {
+  .dark-section .cards:has(> :nth-child(6):last-child) { grid-template-columns: repeat(3, 1fr); }
+}
 
 /* ── Fields of use ── */
 .field-list { display: grid; gap: clamp(24px, 3vw, 48px); }
