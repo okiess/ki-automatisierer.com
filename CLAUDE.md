@@ -17,7 +17,7 @@ Static HTML website for ki-automatisierer.com, an independent German landing pag
 ## File Structure
 
 - `index.html` — Landing page: what an agent does in operation, two service blocks (skill development, implementation), division of work between Oliver and the client, contact CTA
-- `skill-entwicklung.html` — How an agent's capabilities are defined, bounded, tested, and evolved: tasks, tools, context, quality checks
+- `skill-entwicklung.html` — How an agent's capabilities are defined, bounded, tested, and evolved. A skill is introduced as a process, small skills combine into larger ones (`.nest` graphic), then tasks, tools, context, quality checks
 - `implementation.html` — Connecting an agent to existing systems and data sources, including the building blocks (Skills and CLIs that Oliver develops, MCP servers that agents use, and the environment). Describe them from the agent's point of view. Hermes Agent, Orca and T3 Code are only examples of environments, never write that Oliver uses them and a short closing section on what clients should watch once the agent runs
 - `einsatzfelder.html` — Use cases: internal knowledge work, backoffice, research and reports
 - `impressum.html` — German legal imprint (content unchanged)

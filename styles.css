@@ -274,6 +274,18 @@ em { font-style: normal; font-stretch: 125%; letter-spacing: -0.035em; }
 .callout strong { display: block; font-family: var(--display); font-weight: 780; font-stretch: 88%; font-size: 1.5em; line-height: 1.05; letter-spacing: -0.02em; margin-bottom: 0.5em; }
 
 
+/* ── Nested skills: small sheets inside larger ones ── */
+.nest { --rest-width: clamp(22px, 5.6vw, 92px); padding: clamp(12px, 1.5vw, 24px); background: var(--sheet); color: var(--ink); }
+.nest--company { --sheet: var(--blue); color: #FFF; }
+.nest--area { --sheet: var(--sky); }
+.nest--process { --sheet: var(--pink); }
+.nest--skill { --sheet: var(--yellow); min-height: clamp(110px, 12vw, 190px); }
+.nest-label { font-family: var(--display); font-weight: 760; font-stretch: 86%; font-size: clamp(18px, 2vw, 30px); line-height: 1.05; letter-spacing: -0.02em; }
+.nest-row { display: grid; grid-template-columns: minmax(0, 1fr) var(--rest-width); gap: clamp(8px, 1vw, 16px); margin-top: clamp(12px, 1.5vw, 24px); }
+.nest-rest { display: grid; gap: clamp(8px, 1vw, 16px); }
+.nest-rest span { background: color-mix(in srgb, var(--sheet) 55%, #FFF); }
+.nest--company > .nest-row > .nest-rest span { background: color-mix(in srgb, var(--sheet) 70%, #FFF); }
+
 /* ── Cards: sheets of paper ── */
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 14px; }
 .section-body > .prose + .cards { margin-top: 44px; }
@@ -375,6 +387,8 @@ em { font-style: normal; font-stretch: 125%; letter-spacing: -0.035em; }
     @keyframes fill { from { transform: scaleX(0); } }
 
     .division-sheet { animation: straighten-soft linear both; animation-timeline: view(); animation-range: entry 0% cover 36%; }
+    .nest-rest span { --tilt: 9deg; animation: straighten-soft linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+    .nest-rest span:nth-child(even) { --tilt: -11deg; }
     .callout { --tilt: -2.5deg; animation: straighten-soft linear both; animation-timeline: view(); animation-range: entry 0% cover 40%; }
     @keyframes straighten-soft { from { transform: rotate(var(--tilt)); } }
   }
