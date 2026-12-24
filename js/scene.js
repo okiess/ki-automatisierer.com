@@ -22,7 +22,7 @@
   var WIDE_LAYOUT = 900; /* matches the breakpoint in styles.css */
 
   /* Formation ids are shared with the vertex shader. */
-  var FORMATION = { sort: 0, rolodex: 1, ribbon: 2, wall: 3, towers: 4, gate: 9 };
+  var FORMATION = { sort: 0, rolodex: 1, ribbon: 2, towers: 4, gate: 9 };
 
   /*
    * wide / narrow / panel: camera per layout. `shift` moves the picture in clip
@@ -50,12 +50,6 @@
       formation: FORMATION.ribbon, count: 92, still: 3,
       wide: { eye: [2.6, 3.4, 10.4], target: [0, 0, 0], fov: 49, shift: [0.5, -0.02] },
       narrow: { eye: [2.6, 3.4, 10.4], target: [0, 0, 0], fov: 38, shift: [0, 0] }
-    },
-    wall: {
-      formation: FORMATION.wall, count: 240, still: 6.2,
-      wide: { eye: [-4.6, 7.2, 8.4], target: [0.2, 0, 0.4], fov: 40, shift: [0.46, -0.04], clear: clearLeft(0.2, 0.28) },
-      narrow: { eye: [-4.6, 7.2, 8.4], target: [0, 0, 0], fov: 38, shift: [0, 0], clear: clearTop(0.95, 0.6) },
-      panel: { eye: [-4.6, 7.2, 8.4], target: [0, 0, 0], fov: 42, shift: [0, 0], clear: clearLeft(-0.8, -0.68) }
     },
     towers: {
       formation: FORMATION.towers, count: 132, towers: 3, still: 2,
@@ -197,29 +191,6 @@
     return s;
   }
 
-  /* A supervised grid: a check runs across it, exceptions are lifted out. */
-  Sheet wall() {
-    const float COLUMNS = 20.;
-    const float SPAN = 34.;
-    vec2 cell = vec2(mod(aIndex, COLUMNS), floor(aIndex / COLUMNS));
-    vec2 grid = vec2((cell.x - 9.5) * 1.02, (cell.y - 5.5) * 1.42);
-    float sweep = (uTime * 1.9 - grid.x - grid.y * .25) / SPAN + .35;
-    float progress = fract(sweep) * SPAN;
-    float flip = smoothstep(0., 2.2, progress);
-    float exception = step(.945, aSeed.w);
-    float lifted = exception * smoothstep(1.5, 3.2, progress) * smoothstep(17., 14., progress);
-    Sheet s;
-    s.position = vec3(grid.x, sin(flip * PI) * .75 + lifted * 1.25, grid.y);
-    s.position.y += sin(grid.x * .5 + uTime * .7) * cos(grid.y * .5 + uTime * .5) * .1;
-    s.basis = yaw(lifted * .5) * pitch(PI * flip + lifted * .35);
-    s.size = vec2(.9, .9 * A4);
-    s.bend = 0.;
-    s.done = (1. - exception) * step(.5, flip) * step(progress, SPAN * .8);
-    s.loose = .22;
-    s.paper = exception > .5 ? 2. : mod(floor(aSeed.x * 9.), 5.) == 1. ? 4. : 0.;
-    return s;
-  }
-
   /* Finished work, stacked as slowly turning towers. */
   Sheet towers() {
     float tower = mod(aIndex, uTowers);
@@ -257,7 +228,6 @@
     if (uFormation == 0) s = sortStream();
     else if (uFormation == 1) s = rolodex();
     else if (uFormation == 2) s = ribbon();
-    else if (uFormation == 3) s = wall();
     else if (uFormation == 4) s = towers();
     else s = gateBar();
 
