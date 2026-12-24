@@ -96,7 +96,7 @@ em { font-style: normal; font-stretch: 125%; letter-spacing: -0.035em; }
 .brand { display: flex; align-items: center; gap: 11px; color: inherit; text-decoration: none; }
 .brand-mark { width: 36px; height: 36px; background: var(--blue); color: #FFF; display: grid; place-items: center; transition: background-color 0.25s, color 0.25s; }
 .brand-mark svg { width: 22px; height: 22px; display: block; }
-.brand-name { font-family: var(--display); font-weight: 750; font-size: 20px; letter-spacing: -0.02em; }
+.brand-name { font-family: var(--display); font-weight: 750; font-size: 20px; letter-spacing: -0.02em; white-space: nowrap; }
 
 .nav-links { display: flex; align-items: flex-end; align-self: stretch; gap: 4px; }
 .tab { position: relative; display: grid; place-items: center; height: 100%; padding: 4px 20px 0; color: inherit; font-weight: 550; font-size: 16px; text-decoration: none; isolation: isolate; }
@@ -233,6 +233,15 @@ em { font-style: normal; font-stretch: 125%; letter-spacing: -0.035em; }
 .service:hover .arrow { transform: translateX(28px); }
 .service:focus-visible { outline-offset: -8px; }
 
+/* ── Division of work: two sheets side by side ── */
+.division { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(14px, 1.6vw, 26px); }
+.division-sheet { padding: clamp(28px, 3.6vw, 60px); }
+.division-sheet--mine { --tilt: -3deg; --tick-box: var(--yellow); background: var(--blue); color: #FFF; }
+.division-sheet--yours { --tilt: 3deg; --tick-box: #FFF; background: var(--yellow); color: var(--ink); }
+.division-sheet h3 { color: inherit; font-weight: 800; font-stretch: 82%; font-size: clamp(34px, 4vw, 64px); line-height: 0.96; letter-spacing: -0.03em; margin-bottom: clamp(24px, 3vw, 48px); }
+.division-sheet ul { list-style: none; margin: 0; padding: 0; }
+.division-sheet li { position: relative; padding: 16px 0 16px 46px; border-top: 1px solid color-mix(in srgb, currentColor 32%, transparent); font-size: clamp(18px, 1.4vw, 21px); line-height: 1.4; }
+
 /* ── Steps ── */
 .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 2.4vw, 40px); }
 .step { position: relative; padding-top: 34px; }
@@ -260,8 +269,8 @@ em { font-style: normal; font-stretch: 125%; letter-spacing: -0.035em; }
 .prose ul + p, .prose ul + .callout { margin-top: 36px; }
 .prose li { position: relative; padding: 17px 0 17px 46px; border-top: 1px solid var(--rule); font-size: 18px; line-height: 1.5; }
 .prose li:last-child { border-bottom: 1px solid var(--rule); }
-.prose li::before { content: ""; position: absolute; left: 0; top: 19px; width: 23px; height: 23px; background: var(--page); }
-.prose li::after { content: ""; position: absolute; left: 7px; top: 22px; width: 8px; height: 14px; border: solid var(--ink); border-width: 0 3px 3px 0; transform: rotate(42deg); }
+.prose li::before, .division-sheet li::before { content: ""; position: absolute; left: 0; top: 19px; width: 23px; height: 23px; background: var(--tick-box, var(--page)); }
+.prose li::after, .division-sheet li::after { content: ""; position: absolute; left: 7px; top: 22px; width: 8px; height: 14px; border: solid var(--ink); border-width: 0 3px 3px 0; transform: rotate(42deg); }
 
 .callout { background: var(--page); color: var(--ink); padding: clamp(28px, 3vw, 44px); }
 .callout p { font-size: clamp(19px, 1.6vw, 23px); line-height: 1.45; max-width: 34em; }
@@ -370,6 +379,7 @@ em { font-style: normal; font-stretch: 125%; letter-spacing: -0.035em; }
     .step:nth-child(3)::after { animation-range: cover 36% cover 66%; }
     @keyframes fill { from { transform: scaleX(0); } }
 
+    .division-sheet { animation: straighten-soft linear both; animation-timeline: view(); animation-range: entry 0% cover 36%; }
     .callout { --tilt: -2.5deg; animation: straighten-soft linear both; animation-timeline: view(); animation-range: entry 0% cover 40%; }
     @keyframes straighten-soft { from { transform: rotate(var(--tilt)); } }
 
@@ -408,7 +418,10 @@ em { font-style: normal; font-stretch: 125%; letter-spacing: -0.035em; }
 
 @media (max-width: 1099px) {
   .field-card { grid-template-columns: 1fr; }
-  .tab { padding: 0 13px; }
+  .nav { gap: 12px; }
+  .nav-links { gap: 0; }
+  .tab { padding: 4px 10px 0; font-size: 15px; }
+  .btn-nav { margin-left: 10px; padding: 13px 14px; font-size: 15px; }
 }
 
 @media (max-width: 899px) {
@@ -442,6 +455,7 @@ em { font-style: normal; font-stretch: 125%; letter-spacing: -0.035em; }
   .scene-label--agent > span { font-size: 19px; padding: 7px 12px; }
 
   .abilities, .steps { grid-template-columns: 1fr; gap: 48px; }
+  .division { grid-template-columns: 1fr; }
   .step p, .ability p { max-width: 34em; }
   .service { min-height: min(calc(100svh - var(--header-height) - 32px), 680px); }
   .service-implementation { --offset: 14px; }

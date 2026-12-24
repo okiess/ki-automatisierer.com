@@ -16,7 +16,7 @@ Static HTML website for ki-automatisierer.com, an independent German landing pag
 
 ## File Structure
 
-- `index.html` — Landing page: what an agent does in operation, three service blocks (skill development, implementation, operation), short process, contact CTA
+- `index.html` — Landing page: what an agent does in operation, three service blocks (skill development, implementation, operation), division of work between Oliver and the client, contact CTA
 - `skill-entwicklung.html` — How an agent's capabilities are defined, bounded, tested, and evolved: tasks, tools, context, quality checks
 - `implementation.html` — Connecting an agent to existing systems and data sources, including the stack section (Hermes Agent, Orca, T3 Code, MCP)
 - `agenten-betrieb.html` — The focus page: guardrails, monitoring and logging, cost control, rights and access, error cases and escalation, accountability
@@ -50,7 +50,7 @@ Static HTML website for ki-automatisierer.com, an independent German landing pag
 - Keyboard visibility via `:focus-visible`; sufficient contrast
 - Content is German, "Sie" form, nationwide/remote positioning
 - Each page has exactly one `<h1>`, its own `<title>`, `meta description`, canonical, Open Graph, and Twitter Card tags
-- Contact is `mail@ki-automatisierer.com` (mailto)
+- Contact is `mail@ki-automatisierer.com` (mailto) and always the primary button. The TidyCal appointment is only for getting to know each other ("Kennenlernen"), everything else happens in writing. Do not write that things are clarified in calls
 
 ## Deployment
 
