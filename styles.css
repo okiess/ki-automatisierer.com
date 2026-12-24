@@ -296,7 +296,7 @@ em { font-style: normal; font-stretch: 125%; letter-spacing: -0.035em; }
 .card-stack { display: block; margin-top: 22px; font-weight: 600; color: var(--ink); }
 
 /* ── Blue section ── */
-.dark-section { background: var(--blue); color: #FFF; padding: var(--section-gap) 0; overflow: hidden; }
+.dark-section { background: var(--blue); color: #FFF; padding: var(--section-gap) 0; overflow: clip; }
 .dark-section .h2 { color: #FFF; }
 .dark-section .kicker { color: #FFF; }
 .dark-section .cards { gap: clamp(14px, 1.6vw, 26px); }
@@ -376,7 +376,9 @@ em { font-style: normal; font-stretch: 125%; letter-spacing: -0.035em; }
   @keyframes widen { from { font-stretch: 62%; } }
 
   @supports (animation-timeline: view()) {
-    .dark-section .card { animation: straighten linear both; animation-timeline: view(); animation-range: entry 0% cover 42%; }
+    /* One shared timeline: all rows are straight as soon as the whole grid is visible. */
+    .dark-section .cards { view-timeline: --cards block; }
+    .dark-section .card { animation: straighten linear both; animation-timeline: --cards; animation-range: entry 0% entry 92%; }
     @keyframes straighten { from { transform: translateY(110px) rotate(var(--tilt)); } }
 
     .step::after { animation: fill linear both; animation-timeline: view(); animation-range: cover 12% cover 42%; }
